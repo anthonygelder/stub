@@ -77,7 +77,7 @@ class S3Driver implements StorageDriver {
     this.client = new S3Client({
       region: s3.region,
       endpoint: s3.endpoint || undefined,
-      forcePathStyle: !!s3.endpoint, // needed for most S3-compatible endpoints
+      forcePathStyle: s3.forcePathStyle,
       credentials: { accessKeyId: s3.accessKeyId, secretAccessKey: s3.secretAccessKey },
     });
   }
