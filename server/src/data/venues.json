@@ -1,0 +1,2214 @@
+[
+  {
+    "name": "State Farm Stadium",
+    "city": "Glendale, Arizona",
+    "lat": 33.52704,
+    "lng": -112.26171,
+    "teams": [
+      {
+        "league": "NFL",
+        "name": "Arizona Cardinals"
+      }
+    ],
+    "aliases": [
+      "University of Phoenix Stadium"
+    ]
+  },
+  {
+    "name": "Mercedes-Benz Stadium",
+    "city": "Atlanta, Georgia",
+    "lat": 33.75541,
+    "lng": -84.40085,
+    "teams": [
+      {
+        "league": "NFL",
+        "name": "Atlanta Falcons"
+      },
+      {
+        "league": "MLS",
+        "name": "Atlanta United"
+      }
+    ]
+  },
+  {
+    "name": "M&T Bank Stadium",
+    "city": "Baltimore, Maryland",
+    "lat": 39.27797,
+    "lng": -76.62267,
+    "teams": [
+      {
+        "league": "NFL",
+        "name": "Baltimore Ravens"
+      }
+    ]
+  },
+  {
+    "name": "Highmark Stadium",
+    "city": "Orchard Park, New York",
+    "lat": 42.77304,
+    "lng": -78.7912,
+    "teams": [
+      {
+        "league": "NFL",
+        "name": "Buffalo Bills"
+      }
+    ],
+    "aliases": [
+      "Ralph Wilson Stadium",
+      "New Era Field",
+      "Bills Stadium"
+    ]
+  },
+  {
+    "name": "Bank of America Stadium",
+    "city": "Charlotte, North Carolina",
+    "lat": 35.22577,
+    "lng": -80.85283,
+    "teams": [
+      {
+        "league": "NFL",
+        "name": "Carolina Panthers"
+      },
+      {
+        "league": "MLS",
+        "name": "Charlotte FC"
+      }
+    ]
+  },
+  {
+    "name": "Soldier Field",
+    "city": "Chicago, Illinois",
+    "lat": 41.86234,
+    "lng": -87.61765,
+    "teams": [
+      {
+        "league": "NFL",
+        "name": "Chicago Bears"
+      },
+      {
+        "league": "MLS",
+        "name": "Chicago Fire"
+      }
+    ]
+  },
+  {
+    "name": "Paycor Stadium",
+    "city": "Cincinnati, Ohio",
+    "lat": 39.09546,
+    "lng": -84.51605,
+    "teams": [
+      {
+        "league": "NFL",
+        "name": "Cincinnati Bengals"
+      }
+    ],
+    "aliases": [
+      "Paul Brown Stadium"
+    ]
+  },
+  {
+    "name": "Huntington Bank Field",
+    "city": "Cleveland, Ohio",
+    "lat": 41.50606,
+    "lng": -81.69971,
+    "teams": [
+      {
+        "league": "NFL",
+        "name": "Cleveland Browns"
+      }
+    ],
+    "aliases": [
+      "FirstEnergy Stadium",
+      "Cleveland Browns Stadium"
+    ]
+  },
+  {
+    "name": "AT&T Stadium",
+    "city": "Arlington, Texas",
+    "lat": 32.74785,
+    "lng": -97.09283,
+    "teams": [
+      {
+        "league": "NFL",
+        "name": "Dallas Cowboys"
+      }
+    ],
+    "aliases": [
+      "Cowboys Stadium"
+    ]
+  },
+  {
+    "name": "Empower Field at Mile High",
+    "city": "Denver, Colorado",
+    "lat": 39.74395,
+    "lng": -105.01922,
+    "teams": [
+      {
+        "league": "NFL",
+        "name": "Denver Broncos"
+      }
+    ],
+    "aliases": [
+      "Sports Authority Field at Mile High",
+      "Broncos Stadium at Mile High",
+      "Invesco Field at Mile High"
+    ]
+  },
+  {
+    "name": "Ford Field",
+    "city": "Detroit, Michigan",
+    "lat": 42.33996,
+    "lng": -83.04562,
+    "teams": [
+      {
+        "league": "NFL",
+        "name": "Detroit Lions"
+      }
+    ]
+  },
+  {
+    "name": "Lambeau Field",
+    "city": "Green Bay, Wisconsin",
+    "lat": 44.50097,
+    "lng": -88.06197,
+    "teams": [
+      {
+        "league": "NFL",
+        "name": "Green Bay Packers"
+      }
+    ]
+  },
+  {
+    "name": "NRG Stadium",
+    "city": "Houston, Texas",
+    "lat": 29.68486,
+    "lng": -95.4108,
+    "teams": [
+      {
+        "league": "NFL",
+        "name": "Houston Texans"
+      }
+    ],
+    "aliases": [
+      "Reliant Stadium"
+    ]
+  },
+  {
+    "name": "Lucas Oil Stadium",
+    "city": "Indianapolis, Indiana",
+    "lat": 39.75906,
+    "lng": -86.16384,
+    "teams": [
+      {
+        "league": "NFL",
+        "name": "Indianapolis Colts"
+      }
+    ]
+  },
+  {
+    "name": "EverBank Stadium",
+    "city": "Jacksonville, Florida",
+    "lat": 30.32398,
+    "lng": -81.6373,
+    "teams": [
+      {
+        "league": "NFL",
+        "name": "Jacksonville Jaguars"
+      }
+    ],
+    "aliases": [
+      "TIAA Bank Field",
+      "EverBank Field"
+    ]
+  },
+  {
+    "name": "Arrowhead Stadium",
+    "city": "Kansas City, Missouri",
+    "lat": 39.04894,
+    "lng": -94.484,
+    "teams": [
+      {
+        "league": "NFL",
+        "name": "Kansas City Chiefs"
+      }
+    ],
+    "aliases": [
+      "GEHA Field at Arrowhead Stadium"
+    ]
+  },
+  {
+    "name": "Allegiant Stadium",
+    "city": "Paradise, Nevada",
+    "lat": 36.09074,
+    "lng": -115.18333,
+    "teams": [
+      {
+        "league": "NFL",
+        "name": "Las Vegas Raiders"
+      }
+    ]
+  },
+  {
+    "name": "SoFi Stadium",
+    "city": "Inglewood, California",
+    "lat": 33.95341,
+    "lng": -118.33901,
+    "teams": [
+      {
+        "league": "NFL",
+        "name": "Los Angeles Rams"
+      },
+      {
+        "league": "NFL",
+        "name": "Los Angeles Chargers"
+      }
+    ]
+  },
+  {
+    "name": "Hard Rock Stadium",
+    "city": "Miami Gardens, Florida",
+    "lat": 25.9579,
+    "lng": -80.23885,
+    "teams": [
+      {
+        "league": "NFL",
+        "name": "Miami Dolphins"
+      }
+    ]
+  },
+  {
+    "name": "U.S. Bank Stadium",
+    "city": "Minneapolis, Minnesota",
+    "lat": 44.97499,
+    "lng": -93.25987,
+    "teams": [
+      {
+        "league": "NFL",
+        "name": "Minnesota Vikings"
+      }
+    ]
+  },
+  {
+    "name": "Gillette Stadium",
+    "city": "Foxborough, Massachusetts",
+    "lat": 42.09089,
+    "lng": -71.26417,
+    "teams": [
+      {
+        "league": "NFL",
+        "name": "New England Patriots"
+      },
+      {
+        "league": "MLS",
+        "name": "New England Revolution"
+      }
+    ]
+  },
+  {
+    "name": "Caesars Superdome",
+    "city": "New Orleans, Louisiana",
+    "lat": 29.95105,
+    "lng": -90.08231,
+    "teams": [
+      {
+        "league": "NFL",
+        "name": "New Orleans Saints"
+      }
+    ],
+    "aliases": [
+      "Mercedes-Benz Superdome",
+      "Louisiana Superdome"
+    ]
+  },
+  {
+    "name": "MetLife Stadium",
+    "city": "East Rutherford, New Jersey",
+    "lat": 40.81351,
+    "lng": -74.07434,
+    "teams": [
+      {
+        "league": "NFL",
+        "name": "New York Giants"
+      },
+      {
+        "league": "NFL",
+        "name": "New York Jets"
+      }
+    ]
+  },
+  {
+    "name": "Lincoln Financial Field",
+    "city": "Philadelphia, Pennsylvania",
+    "lat": 39.90091,
+    "lng": -75.16749,
+    "teams": [
+      {
+        "league": "NFL",
+        "name": "Philadelphia Eagles"
+      }
+    ]
+  },
+  {
+    "name": "Acrisure Stadium",
+    "city": "Pittsburgh, Pennsylvania",
+    "lat": 40.44672,
+    "lng": -80.01572,
+    "teams": [
+      {
+        "league": "NFL",
+        "name": "Pittsburgh Steelers"
+      }
+    ],
+    "aliases": [
+      "Heinz Field"
+    ]
+  },
+  {
+    "name": "Levi's Stadium",
+    "city": "Santa Clara, California",
+    "lat": 37.40299,
+    "lng": -121.96965,
+    "teams": [
+      {
+        "league": "NFL",
+        "name": "San Francisco 49ers"
+      }
+    ]
+  },
+  {
+    "name": "Lumen Field",
+    "city": "Seattle, Washington",
+    "lat": 47.59535,
+    "lng": -122.33164,
+    "teams": [
+      {
+        "league": "NFL",
+        "name": "Seattle Seahawks"
+      },
+      {
+        "league": "MLS",
+        "name": "Seattle Sounders"
+      }
+    ],
+    "aliases": [
+      "CenturyLink Field",
+      "Qwest Field"
+    ]
+  },
+  {
+    "name": "Raymond James Stadium",
+    "city": "Tampa, Florida",
+    "lat": 27.97598,
+    "lng": -82.50335,
+    "teams": [
+      {
+        "league": "NFL",
+        "name": "Tampa Bay Buccaneers"
+      }
+    ]
+  },
+  {
+    "name": "Nissan Stadium",
+    "city": "Nashville, Tennessee",
+    "lat": 36.16652,
+    "lng": -86.77131,
+    "teams": [
+      {
+        "league": "NFL",
+        "name": "Tennessee Titans"
+      }
+    ]
+  },
+  {
+    "name": "Northwest Stadium",
+    "city": "Landover, Maryland",
+    "lat": 38.90767,
+    "lng": -76.86453,
+    "teams": [
+      {
+        "league": "NFL",
+        "name": "Washington Commanders"
+      }
+    ],
+    "aliases": [
+      "FedExField",
+      "FedEx Field"
+    ]
+  },
+  {
+    "name": "Chase Field",
+    "city": "Phoenix, Arizona",
+    "lat": 33.44534,
+    "lng": -112.06677,
+    "teams": [
+      {
+        "league": "MLB",
+        "name": "Arizona Diamondbacks"
+      }
+    ]
+  },
+  {
+    "name": "Truist Park",
+    "city": "Atlanta, Georgia",
+    "lat": 33.89074,
+    "lng": -84.46762,
+    "teams": [
+      {
+        "league": "MLB",
+        "name": "Atlanta Braves"
+      }
+    ]
+  },
+  {
+    "name": "Oriole Park at Camden Yards",
+    "city": "Baltimore, Maryland",
+    "lat": 39.28374,
+    "lng": -76.62161,
+    "teams": [
+      {
+        "league": "MLB",
+        "name": "Baltimore Orioles"
+      }
+    ]
+  },
+  {
+    "name": "Fenway Park",
+    "city": "Boston, Massachusetts",
+    "lat": 42.34646,
+    "lng": -71.0971,
+    "teams": [
+      {
+        "league": "MLB",
+        "name": "Boston Red Sox"
+      }
+    ]
+  },
+  {
+    "name": "Wrigley Field",
+    "city": "Chicago, Illinois",
+    "lat": 41.94818,
+    "lng": -87.65556,
+    "teams": [
+      {
+        "league": "MLB",
+        "name": "Chicago Cubs"
+      }
+    ]
+  },
+  {
+    "name": "Rate Field",
+    "city": "Chicago, Illinois",
+    "lat": 41.82969,
+    "lng": -87.63379,
+    "teams": [
+      {
+        "league": "MLB",
+        "name": "Chicago White Sox"
+      }
+    ],
+    "aliases": [
+      "Guaranteed Rate Field",
+      "U.S. Cellular Field"
+    ]
+  },
+  {
+    "name": "Great American Ball Park",
+    "city": "Cincinnati, Ohio",
+    "lat": 39.09725,
+    "lng": -84.50662,
+    "teams": [
+      {
+        "league": "MLB",
+        "name": "Cincinnati Reds"
+      }
+    ]
+  },
+  {
+    "name": "Progressive Field",
+    "city": "Cleveland, Ohio",
+    "lat": 41.49588,
+    "lng": -81.68534,
+    "teams": [
+      {
+        "league": "MLB",
+        "name": "Cleveland Guardians"
+      }
+    ]
+  },
+  {
+    "name": "Coors Field",
+    "city": "Denver, Colorado",
+    "lat": 39.75603,
+    "lng": -104.99293,
+    "teams": [
+      {
+        "league": "MLB",
+        "name": "Colorado Rockies"
+      }
+    ]
+  },
+  {
+    "name": "Comerica Park",
+    "city": "Detroit, Michigan",
+    "lat": 42.33922,
+    "lng": -83.04886,
+    "teams": [
+      {
+        "league": "MLB",
+        "name": "Detroit Tigers"
+      }
+    ]
+  },
+  {
+    "name": "Daikin Park",
+    "city": "Houston, Texas",
+    "lat": 29.75723,
+    "lng": -95.35523,
+    "teams": [
+      {
+        "league": "MLB",
+        "name": "Houston Astros"
+      }
+    ],
+    "aliases": [
+      "Minute Maid Park"
+    ]
+  },
+  {
+    "name": "Kauffman Stadium",
+    "city": "Kansas City, Missouri",
+    "lat": 39.05151,
+    "lng": -94.48046,
+    "teams": [
+      {
+        "league": "MLB",
+        "name": "Kansas City Royals"
+      }
+    ]
+  },
+  {
+    "name": "Angel Stadium",
+    "city": "Anaheim, California",
+    "lat": 33.80026,
+    "lng": -117.88174,
+    "teams": [
+      {
+        "league": "MLB",
+        "name": "Los Angeles Angels"
+      }
+    ]
+  },
+  {
+    "name": "Dodger Stadium",
+    "city": "Los Angeles, California",
+    "lat": 34.07363,
+    "lng": -118.23985,
+    "teams": [
+      {
+        "league": "MLB",
+        "name": "Los Angeles Dodgers"
+      }
+    ]
+  },
+  {
+    "name": "loanDepot park",
+    "city": "Miami, Florida",
+    "lat": 25.77807,
+    "lng": -80.21955,
+    "teams": [
+      {
+        "league": "MLB",
+        "name": "Miami Marlins"
+      }
+    ],
+    "aliases": [
+      "Marlins Park"
+    ]
+  },
+  {
+    "name": "American Family Field",
+    "city": "Milwaukee, Wisconsin",
+    "lat": 43.02806,
+    "lng": -87.97127,
+    "teams": [
+      {
+        "league": "MLB",
+        "name": "Milwaukee Brewers"
+      }
+    ],
+    "aliases": [
+      "Miller Park"
+    ]
+  },
+  {
+    "name": "Target Field",
+    "city": "Minneapolis, Minnesota",
+    "lat": 44.98168,
+    "lng": -93.27786,
+    "teams": [
+      {
+        "league": "MLB",
+        "name": "Minnesota Twins"
+      }
+    ]
+  },
+  {
+    "name": "Citi Field",
+    "city": "Queens, New York",
+    "lat": 40.75703,
+    "lng": -73.84576,
+    "teams": [
+      {
+        "league": "MLB",
+        "name": "New York Mets"
+      }
+    ]
+  },
+  {
+    "name": "Yankee Stadium",
+    "city": "Bronx, New York",
+    "lat": 40.82958,
+    "lng": -73.92652,
+    "teams": [
+      {
+        "league": "MLB",
+        "name": "New York Yankees"
+      },
+      {
+        "league": "MLS",
+        "name": "New York City FC"
+      }
+    ]
+  },
+  {
+    "name": "Oakland Coliseum",
+    "city": "Oakland, California",
+    "lat": 37.75163,
+    "lng": -122.20047,
+    "teams": [
+      {
+        "league": "MLB",
+        "name": "Oakland Athletics"
+      }
+    ],
+    "aliases": [
+      "RingCentral Coliseum",
+      "Oakland-Alameda County Coliseum"
+    ]
+  },
+  {
+    "name": "Sutter Health Park",
+    "city": "West Sacramento, California",
+    "lat": 38.58037,
+    "lng": -121.51341,
+    "teams": [
+      {
+        "league": "MLB",
+        "name": "Athletics"
+      }
+    ]
+  },
+  {
+    "name": "Citizens Bank Park",
+    "city": "Philadelphia, Pennsylvania",
+    "lat": 39.90592,
+    "lng": -75.16648,
+    "teams": [
+      {
+        "league": "MLB",
+        "name": "Philadelphia Phillies"
+      }
+    ]
+  },
+  {
+    "name": "PNC Park",
+    "city": "Pittsburgh, Pennsylvania",
+    "lat": 40.44693,
+    "lng": -80.00561,
+    "teams": [
+      {
+        "league": "MLB",
+        "name": "Pittsburgh Pirates"
+      }
+    ]
+  },
+  {
+    "name": "Petco Park",
+    "city": "San Diego, California",
+    "lat": 32.70719,
+    "lng": -117.15691,
+    "teams": [
+      {
+        "league": "MLB",
+        "name": "San Diego Padres"
+      }
+    ]
+  },
+  {
+    "name": "Oracle Park",
+    "city": "San Francisco, California",
+    "lat": 37.77861,
+    "lng": -122.38947,
+    "teams": [
+      {
+        "league": "MLB",
+        "name": "San Francisco Giants"
+      }
+    ],
+    "aliases": [
+      "AT&T Park"
+    ]
+  },
+  {
+    "name": "T-Mobile Park",
+    "city": "Seattle, Washington",
+    "lat": 47.5914,
+    "lng": -122.33251,
+    "teams": [
+      {
+        "league": "MLB",
+        "name": "Seattle Mariners"
+      }
+    ],
+    "aliases": [
+      "Safeco Field"
+    ]
+  },
+  {
+    "name": "Busch Stadium",
+    "city": "St. Louis, Missouri",
+    "lat": 38.62255,
+    "lng": -90.19392,
+    "teams": [
+      {
+        "league": "MLB",
+        "name": "St. Louis Cardinals"
+      }
+    ]
+  },
+  {
+    "name": "Tropicana Field",
+    "city": "St. Petersburg, Florida",
+    "lat": 27.76806,
+    "lng": -82.65328,
+    "teams": [
+      {
+        "league": "MLB",
+        "name": "Tampa Bay Rays"
+      }
+    ]
+  },
+  {
+    "name": "George M. Steinbrenner Field",
+    "city": "Tampa, Florida",
+    "lat": 27.98016,
+    "lng": -82.50665,
+    "teams": [
+      {
+        "league": "MLB",
+        "name": "Tampa Bay Rays"
+      }
+    ]
+  },
+  {
+    "name": "Globe Life Field",
+    "city": "Arlington, Texas",
+    "lat": 32.74764,
+    "lng": -97.0841,
+    "teams": [
+      {
+        "league": "MLB",
+        "name": "Texas Rangers"
+      }
+    ]
+  },
+  {
+    "name": "Rogers Centre",
+    "city": "Toronto, Ontario",
+    "lat": 43.64166,
+    "lng": -79.3892,
+    "teams": [
+      {
+        "league": "MLB",
+        "name": "Toronto Blue Jays"
+      }
+    ]
+  },
+  {
+    "name": "Nationals Park",
+    "city": "Washington, D.C.",
+    "lat": 38.87273,
+    "lng": -77.00748,
+    "teams": [
+      {
+        "league": "MLB",
+        "name": "Washington Nationals"
+      }
+    ]
+  },
+  {
+    "name": "State Farm Arena",
+    "city": "Atlanta, Georgia",
+    "lat": 33.75737,
+    "lng": -84.39638,
+    "teams": [
+      {
+        "league": "NBA",
+        "name": "Atlanta Hawks"
+      }
+    ],
+    "aliases": [
+      "Philips Arena"
+    ]
+  },
+  {
+    "name": "TD Garden",
+    "city": "Boston, Massachusetts",
+    "lat": 42.3663,
+    "lng": -71.06216,
+    "teams": [
+      {
+        "league": "NBA",
+        "name": "Boston Celtics"
+      },
+      {
+        "league": "NHL",
+        "name": "Boston Bruins"
+      }
+    ]
+  },
+  {
+    "name": "Barclays Center",
+    "city": "Brooklyn, New York",
+    "lat": 40.68251,
+    "lng": -73.97525,
+    "teams": [
+      {
+        "league": "NBA",
+        "name": "Brooklyn Nets"
+      }
+    ]
+  },
+  {
+    "name": "Spectrum Center",
+    "city": "Charlotte, North Carolina",
+    "lat": 35.2251,
+    "lng": -80.83915,
+    "teams": [
+      {
+        "league": "NBA",
+        "name": "Charlotte Hornets"
+      }
+    ],
+    "aliases": [
+      "Time Warner Cable Arena"
+    ]
+  },
+  {
+    "name": "United Center",
+    "city": "Chicago, Illinois",
+    "lat": 41.88068,
+    "lng": -87.67419,
+    "teams": [
+      {
+        "league": "NBA",
+        "name": "Chicago Bulls"
+      },
+      {
+        "league": "NHL",
+        "name": "Chicago Blackhawks"
+      }
+    ]
+  },
+  {
+    "name": "Rocket Arena",
+    "city": "Cleveland, Ohio",
+    "lat": 41.49669,
+    "lng": -81.68858,
+    "teams": [
+      {
+        "league": "NBA",
+        "name": "Cleveland Cavaliers"
+      }
+    ],
+    "aliases": [
+      "Rocket Mortgage FieldHouse",
+      "Quicken Loans Arena"
+    ]
+  },
+  {
+    "name": "American Airlines Center",
+    "city": "Dallas, Texas",
+    "lat": 32.79049,
+    "lng": -96.81028,
+    "teams": [
+      {
+        "league": "NBA",
+        "name": "Dallas Mavericks"
+      },
+      {
+        "league": "NHL",
+        "name": "Dallas Stars"
+      }
+    ]
+  },
+  {
+    "name": "Ball Arena",
+    "city": "Denver, Colorado",
+    "lat": 39.74868,
+    "lng": -105.00754,
+    "teams": [
+      {
+        "league": "NBA",
+        "name": "Denver Nuggets"
+      },
+      {
+        "league": "NHL",
+        "name": "Colorado Avalanche"
+      }
+    ],
+    "aliases": [
+      "Pepsi Center"
+    ]
+  },
+  {
+    "name": "Little Caesars Arena",
+    "city": "Detroit, Michigan",
+    "lat": 42.34098,
+    "lng": -83.05495,
+    "teams": [
+      {
+        "league": "NBA",
+        "name": "Detroit Pistons"
+      },
+      {
+        "league": "NHL",
+        "name": "Detroit Red Wings"
+      }
+    ]
+  },
+  {
+    "name": "Chase Center",
+    "city": "San Francisco, California",
+    "lat": 37.7679,
+    "lng": -122.38742,
+    "teams": [
+      {
+        "league": "NBA",
+        "name": "Golden State Warriors"
+      }
+    ]
+  },
+  {
+    "name": "Toyota Center",
+    "city": "Houston, Texas",
+    "lat": 29.75075,
+    "lng": -95.36223,
+    "teams": [
+      {
+        "league": "NBA",
+        "name": "Houston Rockets"
+      }
+    ]
+  },
+  {
+    "name": "Gainbridge Fieldhouse",
+    "city": "Indianapolis, Indiana",
+    "lat": 39.76393,
+    "lng": -86.1555,
+    "teams": [
+      {
+        "league": "NBA",
+        "name": "Indiana Pacers"
+      }
+    ],
+    "aliases": [
+      "Bankers Life Fieldhouse"
+    ]
+  },
+  {
+    "name": "Intuit Dome",
+    "city": "Inglewood, California",
+    "lat": 33.94426,
+    "lng": -118.34217,
+    "teams": [
+      {
+        "league": "NBA",
+        "name": "Los Angeles Clippers"
+      }
+    ]
+  },
+  {
+    "name": "Crypto.com Arena",
+    "city": "Los Angeles, California",
+    "lat": 34.043,
+    "lng": -118.26714,
+    "teams": [
+      {
+        "league": "NBA",
+        "name": "Los Angeles Lakers"
+      },
+      {
+        "league": "NBA",
+        "name": "Los Angeles Clippers"
+      },
+      {
+        "league": "NHL",
+        "name": "Los Angeles Kings"
+      }
+    ],
+    "aliases": [
+      "Staples Center"
+    ]
+  },
+  {
+    "name": "FedExForum",
+    "city": "Memphis, Tennessee",
+    "lat": 35.13823,
+    "lng": -90.05077,
+    "teams": [
+      {
+        "league": "NBA",
+        "name": "Memphis Grizzlies"
+      }
+    ]
+  },
+  {
+    "name": "Kaseya Center",
+    "city": "Miami, Florida",
+    "lat": 25.78136,
+    "lng": -80.18794,
+    "teams": [
+      {
+        "league": "NBA",
+        "name": "Miami Heat"
+      }
+    ],
+    "aliases": [
+      "FTX Arena",
+      "American Airlines Arena"
+    ]
+  },
+  {
+    "name": "Fiserv Forum",
+    "city": "Milwaukee, Wisconsin",
+    "lat": 43.04501,
+    "lng": -87.91749,
+    "teams": [
+      {
+        "league": "NBA",
+        "name": "Milwaukee Bucks"
+      }
+    ]
+  },
+  {
+    "name": "Target Center",
+    "city": "Minneapolis, Minnesota",
+    "lat": 44.97959,
+    "lng": -93.27598,
+    "teams": [
+      {
+        "league": "NBA",
+        "name": "Minnesota Timberwolves"
+      }
+    ]
+  },
+  {
+    "name": "Smoothie King Center",
+    "city": "New Orleans, Louisiana",
+    "lat": 29.94907,
+    "lng": -90.08196,
+    "teams": [
+      {
+        "league": "NBA",
+        "name": "New Orleans Pelicans"
+      }
+    ]
+  },
+  {
+    "name": "Madison Square Garden",
+    "city": "New York, New York",
+    "lat": 40.75051,
+    "lng": -73.99352,
+    "teams": [
+      {
+        "league": "NBA",
+        "name": "New York Knicks"
+      },
+      {
+        "league": "NHL",
+        "name": "New York Rangers"
+      }
+    ]
+  },
+  {
+    "name": "Paycom Center",
+    "city": "Oklahoma City, Oklahoma",
+    "lat": 35.4634,
+    "lng": -97.51508,
+    "teams": [
+      {
+        "league": "NBA",
+        "name": "Oklahoma City Thunder"
+      }
+    ],
+    "aliases": [
+      "Chesapeake Energy Arena"
+    ]
+  },
+  {
+    "name": "Kia Center",
+    "city": "Orlando, Florida",
+    "lat": 28.53929,
+    "lng": -81.38389,
+    "teams": [
+      {
+        "league": "NBA",
+        "name": "Orlando Magic"
+      }
+    ],
+    "aliases": [
+      "Amway Center"
+    ]
+  },
+  {
+    "name": "Wells Fargo Center",
+    "city": "Philadelphia, Pennsylvania",
+    "lat": 39.9011,
+    "lng": -75.17202,
+    "teams": [
+      {
+        "league": "NBA",
+        "name": "Philadelphia 76ers"
+      },
+      {
+        "league": "NHL",
+        "name": "Philadelphia Flyers"
+      }
+    ],
+    "aliases": [
+      "Xfinity Mobile Arena"
+    ]
+  },
+  {
+    "name": "Footprint Center",
+    "city": "Phoenix, Arizona",
+    "lat": 33.4457,
+    "lng": -112.0712,
+    "teams": [
+      {
+        "league": "NBA",
+        "name": "Phoenix Suns"
+      }
+    ],
+    "aliases": [
+      "Talking Stick Resort Arena",
+      "Mortgage Matchup Center"
+    ]
+  },
+  {
+    "name": "Moda Center",
+    "city": "Portland, Oregon",
+    "lat": 45.53158,
+    "lng": -122.66683,
+    "teams": [
+      {
+        "league": "NBA",
+        "name": "Portland Trail Blazers"
+      }
+    ]
+  },
+  {
+    "name": "Golden 1 Center",
+    "city": "Sacramento, California",
+    "lat": 38.58014,
+    "lng": -121.4995,
+    "teams": [
+      {
+        "league": "NBA",
+        "name": "Sacramento Kings"
+      }
+    ]
+  },
+  {
+    "name": "Frost Bank Center",
+    "city": "San Antonio, Texas",
+    "lat": 29.42692,
+    "lng": -98.43751,
+    "teams": [
+      {
+        "league": "NBA",
+        "name": "San Antonio Spurs"
+      }
+    ],
+    "aliases": [
+      "AT&T Center"
+    ]
+  },
+  {
+    "name": "Scotiabank Arena",
+    "city": "Toronto, Ontario",
+    "lat": 43.64343,
+    "lng": -79.37908,
+    "teams": [
+      {
+        "league": "NBA",
+        "name": "Toronto Raptors"
+      },
+      {
+        "league": "NHL",
+        "name": "Toronto Maple Leafs"
+      }
+    ],
+    "aliases": [
+      "Air Canada Centre"
+    ]
+  },
+  {
+    "name": "Delta Center",
+    "city": "Salt Lake City, Utah",
+    "lat": 40.76833,
+    "lng": -111.90106,
+    "teams": [
+      {
+        "league": "NBA",
+        "name": "Utah Jazz"
+      },
+      {
+        "league": "NHL",
+        "name": "Utah Hockey Club"
+      },
+      {
+        "league": "NHL",
+        "name": "Utah Mammoth"
+      }
+    ],
+    "aliases": [
+      "Vivint Arena",
+      "Vivint Smart Home Arena"
+    ]
+  },
+  {
+    "name": "Capital One Arena",
+    "city": "Washington, D.C.",
+    "lat": 38.89819,
+    "lng": -77.02094,
+    "teams": [
+      {
+        "league": "NBA",
+        "name": "Washington Wizards"
+      },
+      {
+        "league": "NHL",
+        "name": "Washington Capitals"
+      }
+    ],
+    "aliases": [
+      "Verizon Center"
+    ]
+  },
+  {
+    "name": "Honda Center",
+    "city": "Anaheim, California",
+    "lat": 33.80783,
+    "lng": -117.87653,
+    "teams": [
+      {
+        "league": "NHL",
+        "name": "Anaheim Ducks"
+      }
+    ]
+  },
+  {
+    "name": "KeyBank Center",
+    "city": "Buffalo, New York",
+    "lat": 42.87515,
+    "lng": -78.87664,
+    "teams": [
+      {
+        "league": "NHL",
+        "name": "Buffalo Sabres"
+      }
+    ]
+  },
+  {
+    "name": "Scotiabank Saddledome",
+    "city": "Calgary, Alberta",
+    "lat": 51.03741,
+    "lng": -114.05196,
+    "teams": [
+      {
+        "league": "NHL",
+        "name": "Calgary Flames"
+      }
+    ]
+  },
+  {
+    "name": "Lenovo Center",
+    "city": "Raleigh, North Carolina",
+    "lat": 35.8034,
+    "lng": -78.72192,
+    "teams": [
+      {
+        "league": "NHL",
+        "name": "Carolina Hurricanes"
+      }
+    ],
+    "aliases": [
+      "PNC Arena"
+    ]
+  },
+  {
+    "name": "Nationwide Arena",
+    "city": "Columbus, Ohio",
+    "lat": 39.96919,
+    "lng": -83.00608,
+    "teams": [
+      {
+        "league": "NHL",
+        "name": "Columbus Blue Jackets"
+      }
+    ]
+  },
+  {
+    "name": "Rogers Place",
+    "city": "Edmonton, Alberta",
+    "lat": 53.54679,
+    "lng": -113.49779,
+    "teams": [
+      {
+        "league": "NHL",
+        "name": "Edmonton Oilers"
+      }
+    ]
+  },
+  {
+    "name": "Amerant Bank Arena",
+    "city": "Sunrise, Florida",
+    "lat": 26.15837,
+    "lng": -80.32543,
+    "teams": [
+      {
+        "league": "NHL",
+        "name": "Florida Panthers"
+      }
+    ],
+    "aliases": [
+      "FLA Live Arena",
+      "BB&T Center"
+    ]
+  },
+  {
+    "name": "Xcel Energy Center",
+    "city": "Saint Paul, Minnesota",
+    "lat": 44.94473,
+    "lng": -93.1011,
+    "teams": [
+      {
+        "league": "NHL",
+        "name": "Minnesota Wild"
+      }
+    ],
+    "aliases": [
+      "Grand Casino Arena"
+    ]
+  },
+  {
+    "name": "Bell Centre",
+    "city": "Montreal, Quebec",
+    "lat": 45.49604,
+    "lng": -73.5692,
+    "teams": [
+      {
+        "league": "NHL",
+        "name": "Montreal Canadiens"
+      }
+    ]
+  },
+  {
+    "name": "Bridgestone Arena",
+    "city": "Nashville, Tennessee",
+    "lat": 36.15898,
+    "lng": -86.77838,
+    "teams": [
+      {
+        "league": "NHL",
+        "name": "Nashville Predators"
+      }
+    ]
+  },
+  {
+    "name": "Prudential Center",
+    "city": "Newark, New Jersey",
+    "lat": 40.73343,
+    "lng": -74.17115,
+    "teams": [
+      {
+        "league": "NHL",
+        "name": "New Jersey Devils"
+      }
+    ]
+  },
+  {
+    "name": "UBS Arena",
+    "city": "Elmont, New York",
+    "lat": 40.71169,
+    "lng": -73.72592,
+    "teams": [
+      {
+        "league": "NHL",
+        "name": "New York Islanders"
+      }
+    ]
+  },
+  {
+    "name": "Canadian Tire Centre",
+    "city": "Ottawa, Ontario",
+    "lat": 45.29691,
+    "lng": -75.9269,
+    "teams": [
+      {
+        "league": "NHL",
+        "name": "Ottawa Senators"
+      }
+    ]
+  },
+  {
+    "name": "PPG Paints Arena",
+    "city": "Pittsburgh, Pennsylvania",
+    "lat": 40.43959,
+    "lng": -79.98954,
+    "teams": [
+      {
+        "league": "NHL",
+        "name": "Pittsburgh Penguins"
+      }
+    ]
+  },
+  {
+    "name": "SAP Center",
+    "city": "San Jose, California",
+    "lat": 37.33286,
+    "lng": -121.90122,
+    "teams": [
+      {
+        "league": "NHL",
+        "name": "San Jose Sharks"
+      }
+    ]
+  },
+  {
+    "name": "Climate Pledge Arena",
+    "city": "Seattle, Washington",
+    "lat": 47.6219,
+    "lng": -122.35399,
+    "teams": [
+      {
+        "league": "NHL",
+        "name": "Seattle Kraken"
+      }
+    ],
+    "aliases": [
+      "KeyArena"
+    ]
+  },
+  {
+    "name": "Enterprise Center",
+    "city": "St. Louis, Missouri",
+    "lat": 38.6268,
+    "lng": -90.20262,
+    "teams": [
+      {
+        "league": "NHL",
+        "name": "St. Louis Blues"
+      }
+    ]
+  },
+  {
+    "name": "Benchmark International Arena",
+    "city": "Tampa, Florida",
+    "lat": 27.9427,
+    "lng": -82.45189,
+    "teams": [
+      {
+        "league": "NHL",
+        "name": "Tampa Bay Lightning"
+      }
+    ],
+    "aliases": [
+      "Amalie Arena"
+    ]
+  },
+  {
+    "name": "Rogers Arena",
+    "city": "Vancouver, British Columbia",
+    "lat": 49.27791,
+    "lng": -123.10894,
+    "teams": [
+      {
+        "league": "NHL",
+        "name": "Vancouver Canucks"
+      }
+    ]
+  },
+  {
+    "name": "T-Mobile Arena",
+    "city": "Paradise, Nevada",
+    "lat": 36.10268,
+    "lng": -115.17822,
+    "teams": [
+      {
+        "league": "NHL",
+        "name": "Vegas Golden Knights"
+      }
+    ]
+  },
+  {
+    "name": "Canada Life Centre",
+    "city": "Winnipeg, Manitoba",
+    "lat": 49.89259,
+    "lng": -97.14374,
+    "teams": [
+      {
+        "league": "NHL",
+        "name": "Winnipeg Jets"
+      }
+    ],
+    "aliases": [
+      "Bell MTS Place",
+      "MTS Centre"
+    ]
+  },
+  {
+    "name": "Q2 Stadium",
+    "city": "Austin, Texas",
+    "lat": 30.3878,
+    "lng": -97.7195,
+    "teams": [
+      {
+        "league": "MLS",
+        "name": "Austin FC"
+      }
+    ]
+  },
+  {
+    "name": "TQL Stadium",
+    "city": "Cincinnati, Ohio",
+    "lat": 39.11118,
+    "lng": -84.52223,
+    "teams": [
+      {
+        "league": "MLS",
+        "name": "FC Cincinnati"
+      }
+    ]
+  },
+  {
+    "name": "Dick's Sporting Goods Park",
+    "city": "Commerce City, Colorado",
+    "lat": 39.80595,
+    "lng": -104.89192,
+    "teams": [
+      {
+        "league": "MLS",
+        "name": "Colorado Rapids"
+      }
+    ]
+  },
+  {
+    "name": "Lower.com Field",
+    "city": "Columbus, Ohio",
+    "lat": 39.96836,
+    "lng": -83.01666,
+    "teams": [
+      {
+        "league": "MLS",
+        "name": "Columbus Crew"
+      }
+    ],
+    "aliases": [
+      "ScottsMiracle-Gro Field"
+    ]
+  },
+  {
+    "name": "Audi Field",
+    "city": "Washington, D.C.",
+    "lat": 38.86826,
+    "lng": -77.01261,
+    "teams": [
+      {
+        "league": "MLS",
+        "name": "DC United"
+      }
+    ]
+  },
+  {
+    "name": "Toyota Stadium",
+    "city": "Frisco, Texas",
+    "lat": 33.15422,
+    "lng": -96.83537,
+    "teams": [
+      {
+        "league": "MLS",
+        "name": "FC Dallas"
+      }
+    ]
+  },
+  {
+    "name": "Shell Energy Stadium",
+    "city": "Houston, Texas",
+    "lat": 29.75203,
+    "lng": -95.35234,
+    "teams": [
+      {
+        "league": "MLS",
+        "name": "Houston Dynamo"
+      }
+    ],
+    "aliases": [
+      "BBVA Stadium"
+    ]
+  },
+  {
+    "name": "Chase Stadium",
+    "city": "Fort Lauderdale, Florida",
+    "lat": 26.19324,
+    "lng": -80.16068,
+    "teams": [
+      {
+        "league": "MLS",
+        "name": "Inter Miami"
+      }
+    ]
+  },
+  {
+    "name": "Dignity Health Sports Park",
+    "city": "Carson, California",
+    "lat": 33.86238,
+    "lng": -118.26291,
+    "teams": [
+      {
+        "league": "MLS",
+        "name": "LA Galaxy"
+      }
+    ],
+    "aliases": [
+      "StubHub Center"
+    ]
+  },
+  {
+    "name": "BMO Stadium",
+    "city": "Los Angeles, California",
+    "lat": 34.01277,
+    "lng": -118.28334,
+    "teams": [
+      {
+        "league": "MLS",
+        "name": "Los Angeles FC"
+      }
+    ],
+    "aliases": [
+      "Banc of California Stadium"
+    ]
+  },
+  {
+    "name": "Allianz Field",
+    "city": "Saint Paul, Minnesota",
+    "lat": 44.95314,
+    "lng": -93.16469,
+    "teams": [
+      {
+        "league": "MLS",
+        "name": "Minnesota United"
+      }
+    ]
+  },
+  {
+    "name": "Stade Saputo",
+    "city": "Montreal, Quebec",
+    "lat": 45.56309,
+    "lng": -73.55264,
+    "teams": [
+      {
+        "league": "MLS",
+        "name": "CF Montreal"
+      }
+    ]
+  },
+  {
+    "name": "Geodis Park",
+    "city": "Nashville, Tennessee",
+    "lat": 36.13003,
+    "lng": -86.76594,
+    "teams": [
+      {
+        "league": "MLS",
+        "name": "Nashville SC"
+      }
+    ]
+  },
+  {
+    "name": "Sports Illustrated Stadium",
+    "city": "Harrison, New Jersey",
+    "lat": 40.73689,
+    "lng": -74.15026,
+    "teams": [
+      {
+        "league": "MLS",
+        "name": "New York Red Bulls"
+      }
+    ],
+    "aliases": [
+      "Red Bull Arena"
+    ]
+  },
+  {
+    "name": "Inter&Co Stadium",
+    "city": "Orlando, Florida",
+    "lat": 28.5411,
+    "lng": -81.38914,
+    "teams": [
+      {
+        "league": "MLS",
+        "name": "Orlando City"
+      }
+    ],
+    "aliases": [
+      "Exploria Stadium",
+      "Orlando City Stadium"
+    ]
+  },
+  {
+    "name": "Subaru Park",
+    "city": "Chester, Pennsylvania",
+    "lat": 39.83291,
+    "lng": -75.37847,
+    "teams": [
+      {
+        "league": "MLS",
+        "name": "Philadelphia Union"
+      }
+    ]
+  },
+  {
+    "name": "Providence Park",
+    "city": "Portland, Oregon",
+    "lat": 45.52153,
+    "lng": -122.69182,
+    "teams": [
+      {
+        "league": "MLS",
+        "name": "Portland Timbers"
+      }
+    ]
+  },
+  {
+    "name": "America First Field",
+    "city": "Sandy, Utah",
+    "lat": 40.58296,
+    "lng": -111.89329,
+    "teams": [
+      {
+        "league": "MLS",
+        "name": "Real Salt Lake"
+      }
+    ],
+    "aliases": [
+      "Rio Tinto Stadium"
+    ]
+  },
+  {
+    "name": "PayPal Park",
+    "city": "San Jose, California",
+    "lat": 37.35131,
+    "lng": -121.92467,
+    "teams": [
+      {
+        "league": "MLS",
+        "name": "San Jose Earthquakes"
+      }
+    ],
+    "aliases": [
+      "Earthquakes Stadium"
+    ]
+  },
+  {
+    "name": "Children's Mercy Park",
+    "city": "Kansas City, Kansas",
+    "lat": 39.1218,
+    "lng": -94.8233,
+    "teams": [
+      {
+        "league": "MLS",
+        "name": "Sporting Kansas City"
+      }
+    ]
+  },
+  {
+    "name": "Energizer Park",
+    "city": "St. Louis, Missouri",
+    "lat": 38.63061,
+    "lng": -90.21055,
+    "teams": [
+      {
+        "league": "MLS",
+        "name": "St. Louis City"
+      }
+    ],
+    "aliases": [
+      "CityPark"
+    ]
+  },
+  {
+    "name": "BMO Field",
+    "city": "Toronto, Ontario",
+    "lat": 43.63334,
+    "lng": -79.41856,
+    "teams": [
+      {
+        "league": "MLS",
+        "name": "Toronto FC"
+      }
+    ]
+  },
+  {
+    "name": "BC Place",
+    "city": "Vancouver, British Columbia",
+    "lat": 49.27669,
+    "lng": -123.11201,
+    "teams": [
+      {
+        "league": "MLS",
+        "name": "Vancouver Whitecaps"
+      }
+    ]
+  },
+  {
+    "name": "Snapdragon Stadium",
+    "city": "San Diego, California",
+    "lat": 32.78424,
+    "lng": -117.12239,
+    "teams": [
+      {
+        "league": "MLS",
+        "name": "San Diego FC"
+      }
+    ]
+  },
+  {
+    "name": "Red Rocks Amphitheatre",
+    "city": "Morrison, Colorado",
+    "lat": 39.66539,
+    "lng": -105.20572,
+    "teams": []
+  },
+  {
+    "name": "Hollywood Bowl",
+    "city": "Los Angeles, California",
+    "lat": 34.11218,
+    "lng": -118.33928,
+    "teams": []
+  },
+  {
+    "name": "Greek Theatre",
+    "city": "Los Angeles, California",
+    "lat": 34.11949,
+    "lng": -118.29643,
+    "teams": []
+  },
+  {
+    "name": "Kia Forum",
+    "city": "Inglewood, California",
+    "lat": 33.95822,
+    "lng": -118.34197,
+    "teams": [],
+    "aliases": [
+      "The Forum",
+      "Great Western Forum"
+    ]
+  },
+  {
+    "name": "Hollywood Palladium",
+    "city": "Los Angeles, California",
+    "lat": 34.09849,
+    "lng": -118.32429,
+    "teams": []
+  },
+  {
+    "name": "The Wiltern",
+    "city": "Los Angeles, California",
+    "lat": 34.0615,
+    "lng": -118.30891,
+    "teams": []
+  },
+  {
+    "name": "Shrine Auditorium",
+    "city": "Los Angeles, California",
+    "lat": 34.02344,
+    "lng": -118.2814,
+    "teams": []
+  },
+  {
+    "name": "Empire Polo Club",
+    "city": "Indio, California",
+    "lat": 33.67598,
+    "lng": -116.23723,
+    "teams": [],
+    "aliases": [
+      "Coachella"
+    ],
+    "radiusM": 1500
+  },
+  {
+    "name": "Santa Barbara Bowl",
+    "city": "Santa Barbara, California",
+    "lat": 34.43512,
+    "lng": -119.69341,
+    "teams": []
+  },
+  {
+    "name": "The Fillmore",
+    "city": "San Francisco, California",
+    "lat": 37.78408,
+    "lng": -122.43317,
+    "teams": []
+  },
+  {
+    "name": "Bill Graham Civic Auditorium",
+    "city": "San Francisco, California",
+    "lat": 37.77805,
+    "lng": -122.41731,
+    "teams": []
+  },
+  {
+    "name": "Hearst Greek Theatre",
+    "city": "Berkeley, California",
+    "lat": 37.87367,
+    "lng": -122.25424,
+    "teams": []
+  },
+  {
+    "name": "Shoreline Amphitheatre",
+    "city": "Mountain View, California",
+    "lat": 37.42686,
+    "lng": -122.08061,
+    "teams": []
+  },
+  {
+    "name": "Gorge Amphitheatre",
+    "city": "George, Washington",
+    "lat": 47.1013,
+    "lng": -119.9958,
+    "teams": [],
+    "radiusM": 1000
+  },
+  {
+    "name": "Paramount Theatre",
+    "city": "Seattle, Washington",
+    "lat": 47.61324,
+    "lng": -122.33136,
+    "teams": []
+  },
+  {
+    "name": "Sphere",
+    "city": "Paradise, Nevada",
+    "lat": 36.12121,
+    "lng": -115.16207,
+    "teams": [],
+    "aliases": [
+      "MSG Sphere"
+    ]
+  },
+  {
+    "name": "Dolby Live",
+    "city": "Paradise, Nevada",
+    "lat": 36.10413,
+    "lng": -115.17498,
+    "teams": [],
+    "aliases": [
+      "Park Theater"
+    ]
+  },
+  {
+    "name": "Moody Center",
+    "city": "Austin, Texas",
+    "lat": 30.28094,
+    "lng": -97.73065,
+    "teams": []
+  },
+  {
+    "name": "ACL Live at The Moody Theater",
+    "city": "Austin, Texas",
+    "lat": 30.26548,
+    "lng": -97.74719,
+    "teams": []
+  },
+  {
+    "name": "Zilker Park",
+    "city": "Austin, Texas",
+    "lat": 30.26941,
+    "lng": -97.77358,
+    "teams": [],
+    "radiusM": 900
+  },
+  {
+    "name": "Ryman Auditorium",
+    "city": "Nashville, Tennessee",
+    "lat": 36.16125,
+    "lng": -86.7785,
+    "teams": []
+  },
+  {
+    "name": "Grand Ole Opry House",
+    "city": "Nashville, Tennessee",
+    "lat": 36.20696,
+    "lng": -86.69181,
+    "teams": []
+  },
+  {
+    "name": "Fox Theatre",
+    "city": "Atlanta, Georgia",
+    "lat": 33.77264,
+    "lng": -84.38556,
+    "teams": []
+  },
+  {
+    "name": "Chicago Theatre",
+    "city": "Chicago, Illinois",
+    "lat": 41.8855,
+    "lng": -87.62719,
+    "teams": []
+  },
+  {
+    "name": "Aragon Ballroom",
+    "city": "Chicago, Illinois",
+    "lat": 41.96943,
+    "lng": -87.65803,
+    "teams": []
+  },
+  {
+    "name": "The Salt Shed",
+    "city": "Chicago, Illinois",
+    "lat": 41.90674,
+    "lng": -87.65921,
+    "teams": []
+  },
+  {
+    "name": "Grant Park",
+    "city": "Chicago, Illinois",
+    "lat": 41.88273,
+    "lng": -87.61873,
+    "teams": [],
+    "radiusM": 900
+  },
+  {
+    "name": "Radio City Music Hall",
+    "city": "New York, New York",
+    "lat": 40.75981,
+    "lng": -73.97928,
+    "teams": []
+  },
+  {
+    "name": "Beacon Theatre",
+    "city": "New York, New York",
+    "lat": 40.78049,
+    "lng": -73.98113,
+    "teams": []
+  },
+  {
+    "name": "Terminal 5",
+    "city": "New York, New York",
+    "lat": 40.76975,
+    "lng": -73.99274,
+    "teams": []
+  },
+  {
+    "name": "Brooklyn Paramount",
+    "city": "Brooklyn, New York",
+    "lat": 40.69021,
+    "lng": -73.98116,
+    "teams": []
+  },
+  {
+    "name": "Kings Theatre",
+    "city": "Brooklyn, New York",
+    "lat": 40.64601,
+    "lng": -73.95736,
+    "teams": []
+  },
+  {
+    "name": "Forest Hills Stadium",
+    "city": "Queens, New York",
+    "lat": 40.7197,
+    "lng": -73.85018,
+    "teams": []
+  },
+  {
+    "name": "Northwell at Jones Beach Theater",
+    "city": "Wantagh, New York",
+    "lat": 40.60121,
+    "lng": -73.50271,
+    "teams": [],
+    "aliases": [
+      "Jones Beach Theater",
+      "Nikon at Jones Beach Theater"
+    ]
+  },
+  {
+    "name": "Saratoga Performing Arts Center",
+    "city": "Saratoga Springs, New York",
+    "lat": 43.05426,
+    "lng": -73.80633,
+    "teams": []
+  },
+  {
+    "name": "MGM Music Hall at Fenway",
+    "city": "Boston, Massachusetts",
+    "lat": 42.3463,
+    "lng": -71.0952,
+    "teams": []
+  },
+  {
+    "name": "Xfinity Center",
+    "city": "Mansfield, Massachusetts",
+    "lat": 41.99244,
+    "lng": -71.21961,
+    "teams": [],
+    "aliases": [
+      "Comcast Center",
+      "Great Woods"
+    ]
+  },
+  {
+    "name": "The Anthem",
+    "city": "Washington, D.C.",
+    "lat": 38.88007,
+    "lng": -77.0259,
+    "teams": []
+  },
+  {
+    "name": "9:30 Club",
+    "city": "Washington, D.C.",
+    "lat": 38.918,
+    "lng": -77.02365,
+    "teams": []
+  },
+  {
+    "name": "Merriweather Post Pavilion",
+    "city": "Columbia, Maryland",
+    "lat": 39.20884,
+    "lng": -76.86251,
+    "teams": []
+  },
+  {
+    "name": "The Mann",
+    "city": "Philadelphia, Pennsylvania",
+    "lat": 39.98326,
+    "lng": -75.22296,
+    "teams": [],
+    "aliases": [
+      "Mann Center for the Performing Arts",
+      "Mann Music Center"
+    ]
+  }
+]
