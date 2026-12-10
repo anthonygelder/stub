@@ -6,6 +6,7 @@ import { asyncHandler } from '../middleware/asyncHandler';
 import { authLimiter, strictAuthLimiter } from '../middleware/rateLimiter';
 import passport from '../middleware/passport';
 import { config as appConfig } from '../config';
+import { anyObjectionable } from '../lib/contentFilter';
 
 const router = Router();
 
@@ -23,6 +24,9 @@ const loginSchema = z.object({
 
 router.post('/register', authLimiter, asyncHandler(async (req, res) => {
   const data = registerSchema.parse(req.body);
+  if (anyObjectionable([data.handle, data.displayName])) {
+    return res.status(422).json({ error: 'That name isn\'t allowed on Stub.', code: 'CONTENT_REJECTED' });
+  }
   res.status(201).json(await authService.register(data));
 }));
 
@@ -58,8 +62,13 @@ router.post('/logout', authenticate, asyncHandler(async (req: AuthRequest, res) 
   res.json({ success: true });
 }));
 
-// Google OAuth
-router.get('/google', passport.authenticate('google', { scope: ['profile', 'email'] }));
+// Google OAuth. The iOS app opens this in the system browser with ?platform=ios
+// (Google blocks sign-in inside embedded web views) and gets the code back through
+// its custom URL scheme.
+router.get('/google', (req, res, next) => {
+  const state = req.query.platform === 'ios' ? 'ios' : undefined;
+  passport.authenticate('google', { scope: ['profile', 'email'], state, session: false } as any)(req, res, next);
+});
 router.get(
   '/google/callback',
   passport.authenticate('google', { session: false, failureRedirect: '/login' }),
@@ -67,13 +76,23 @@ router.get(
     const user = req.user as any;
     // Hand the client a single-use code instead of tokens-in-URL.
     const code = await authService.createOAuthCode(user.id);
+    if (req.query.state === 'ios') {
+      return res.redirect(`${appConfig.iosUrlScheme}://oauth?code=${code}`);
+    }
     res.redirect(`${appConfig.clientUrl}/stub/oauth?code=${code}`);
   }),
 );
 
-// Apple OAuth scaffold
-router.get('/apple', (_req, res) => {
-  res.json({ error: 'Apple OAuth not configured. Set APPLE_CLIENT_ID, APPLE_TEAM_ID, APPLE_KEY_ID, and APPLE_PRIVATE_KEY.' });
+// Native Sign in with Apple (iOS app). Requires APPLE_BUNDLE_ID (or APPLE_CLIENT_ID).
+const appleSchema = z.object({
+  identityToken: z.string().min(1),
+  givenName: z.string().max(100).optional().nullable().transform((v) => v ?? undefined),
+  familyName: z.string().max(100).optional().nullable().transform((v) => v ?? undefined),
 });
+
+router.post('/apple', authLimiter, asyncHandler(async (req, res) => {
+  const data = appleSchema.parse(req.body);
+  res.json(await authService.signInWithApple(data));
+}));
 
 export default router;

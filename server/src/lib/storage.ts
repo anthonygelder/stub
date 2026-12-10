@@ -5,6 +5,7 @@ import {
   PutObjectCommand,
   GetObjectCommand,
   HeadObjectCommand,
+  DeleteObjectCommand,
 } from '@aws-sdk/client-s3';
 import { config } from '../config';
 
@@ -17,6 +18,9 @@ export interface StorageDriver {
   get(key: string): Promise<Buffer | null>;
   exists(key: string): Promise<boolean>;
   publicUrl(key: string): string;
+  delete(key: string): Promise<void>;
+  /** Reverse of publicUrl: the storage key for a URL this driver produced, or null. */
+  keyFromUrl(url: string): string | null;
 }
 
 // server/src/lib -> server/data (matches the path the render/og tests read).
@@ -49,6 +53,17 @@ class LocalDriver implements StorageDriver {
 
   publicUrl(key: string): string {
     return `/media/${key}`;
+  }
+
+  async delete(key: string): Promise<void> {
+    const filePath = path.resolve(LOCAL_ROOT, key);
+    // Never delete outside the media root.
+    if (!filePath.startsWith(path.resolve(LOCAL_ROOT) + path.sep)) return;
+    await fs.promises.rm(filePath, { force: true });
+  }
+
+  keyFromUrl(url: string): string | null {
+    return url.startsWith('/media/') ? url.slice('/media/'.length) : null;
   }
 }
 
@@ -96,6 +111,16 @@ class S3Driver implements StorageDriver {
   publicUrl(key: string): string {
     const base = config.storage.s3.publicBaseUrl.replace(/\/+$/, '');
     return `${base}/${key}`;
+  }
+
+  async delete(key: string): Promise<void> {
+    await this.client.send(new DeleteObjectCommand({ Bucket: this.bucket, Key: key }));
+  }
+
+  keyFromUrl(url: string): string | null {
+    const base = config.storage.s3.publicBaseUrl.replace(/\/+$/, '');
+    if (base && url.startsWith(`${base}/`)) return url.slice(base.length + 1);
+    return null;
   }
 }
 

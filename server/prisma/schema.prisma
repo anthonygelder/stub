@@ -29,6 +29,9 @@ model User {
   collections Collection[]
   following  Follow[]  @relation("Following")
   followers  Follow[]  @relation("Followers")
+  blocking     Block[]  @relation("Blocking")
+  blockedBy    Block[]  @relation("BlockedBy")
+  reportsFiled Report[] @relation("ReportsFiled")
 
   @@map("users")
 }
@@ -149,4 +152,36 @@ model Corroboration {
 
   @@unique([eventId])
   @@map("corroborations")
+}
+
+// A user hiding another user's content from themselves (App Review 1.2).
+model Block {
+  id        String   @id @default(uuid())
+  blockerId String   @map("blocker_id")
+  blockedId String   @map("blocked_id")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  blocker User @relation("Blocking", fields: [blockerId], references: [id], onDelete: Cascade)
+  blocked User @relation("BlockedBy", fields: [blockedId], references: [id], onDelete: Cascade)
+
+  @@unique([blockerId, blockedId])
+  @@map("blocks")
+}
+
+// A user flagging a stub or another user for review (App Review 1.2).
+model Report {
+  id         String    @id @default(uuid())
+  reporterId String?   @map("reporter_id")
+  targetType String    @map("target_type") // 'stub' | 'user'
+  targetId   String    @map("target_id")
+  reason     String
+  details    String?
+  status     String    @default("open") // 'open' | 'dismissed' | 'removed'
+  createdAt  DateTime  @default(now()) @map("created_at")
+  resolvedAt DateTime? @map("resolved_at")
+
+  reporter User? @relation("ReportsFiled", fields: [reporterId], references: [id], onDelete: SetNull)
+
+  @@index([status])
+  @@map("reports")
 }

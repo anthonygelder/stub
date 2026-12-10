@@ -35,9 +35,9 @@ export async function getSharedEvents(userHandle: string, otherHandle: string) {
   });
 }
 
-export async function getWhoElseWasThere(eventId: string) {
+export async function getWhoElseWasThere(eventId: string, hiddenUserIds: string[] = []) {
   const stubs = await prisma.stub.findMany({
-    where: { eventId, visibility: 'public' },
+    where: { eventId, visibility: 'public', userId: { notIn: hiddenUserIds } },
     include: { user: { select: { id: true, handle: true, displayName: true } } },
     take: 50,
   });

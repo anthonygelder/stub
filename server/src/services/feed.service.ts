@@ -1,8 +1,15 @@
 import { prisma } from '../lib/prisma';
 import { addToFeed, getFeed } from '../lib/redis';
 import { getFollowingIds } from './social.service';
+import { getHiddenUserIds } from './moderation.service';
 
 export async function getFeedForUser(userId: string, cursor?: number, limit = 20) {
+  const hidden = new Set(await getHiddenUserIds(userId));
+  const stubs = await loadFeed(userId, cursor, limit);
+  return stubs.filter((s: any) => !hidden.has(s.userId));
+}
+
+async function loadFeed(userId: string, cursor?: number, limit = 20) {
   const stubIds = await getFeed(userId, cursor, limit);
 
   if (!stubIds || stubIds.length === 0) {
