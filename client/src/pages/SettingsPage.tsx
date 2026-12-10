@@ -1,5 +1,6 @@
-import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { isNativeApp, SUPPORT_EMAIL } from '../lib/platform';
 import { api } from '../api/client';
 import { useAuth } from '../store/auth';
 
@@ -7,6 +8,37 @@ export function SettingsPage() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
   const [message, setMessage] = useState('');
+  const [blocked, setBlocked] = useState<{ handle: string; displayName: string }[]>([]);
+  const [confirmText, setConfirmText] = useState('');
+  const [deleting, setDeleting] = useState(false);
+
+  useEffect(() => {
+    if (!user) return;
+    api.get('/moderation/blocks').then(({ data }) => setBlocked(data)).catch(() => {});
+  }, [user]);
+
+  const unblock = async (handle: string) => {
+    try {
+      await api.delete(`/moderation/blocks/${handle}`);
+      setBlocked((b) => b.filter((x) => x.handle !== handle));
+    } catch { setMessage('Could not unblock. Please try again.'); }
+  };
+
+  // Permanent account deletion, offered in the app (App Review Guideline 5.1.1(v)).
+  const deleteAccount = async () => {
+    if (confirmText !== 'DELETE') return;
+    setDeleting(true);
+    try {
+      await api.delete('/users/me', { data: { confirm: 'DELETE' } });
+      localStorage.removeItem('accessToken');
+      localStorage.removeItem('refreshToken');
+      useAuth.getState().setUser(null);
+      navigate('/', { replace: true });
+    } catch {
+      setMessage('Could not delete your account. Please try again or contact support.');
+      setDeleting(false);
+    }
+  };
 
   const handleUpgrade = async () => {
     try {
@@ -30,7 +62,7 @@ export function SettingsPage() {
         </div>
       </div>
 
-      {user?.planTier !== 'plus' && (
+      {!isNativeApp && user?.planTier !== 'plus' && (
         <div className="card mb-4">
           <h2 className="font-semibold mb-3">Upgrade to Stub+</h2>
           <p className="text-gray-400 text-sm mb-3">Premium templates, wallet sync, Year in Review without watermark, and more.</p>
@@ -50,9 +82,57 @@ export function SettingsPage() {
         }} className="btn-secondary w-full text-sm">Generate {new Date().getFullYear()} Review</button>
       </div>
 
-      <button onClick={() => { logout(); navigate('/'); }} className="btn-secondary w-full text-sm text-stub-red border-stub-red/30">
+      <div className="card mb-4">
+        <h2 className="font-semibold mb-3">Blocked accounts</h2>
+        {blocked.length === 0 ? (
+          <p className="text-gray-400 text-sm">You haven't blocked anyone.</p>
+        ) : (
+          <ul className="space-y-2 text-sm">
+            {blocked.map((b) => (
+              <li key={b.handle} className="flex items-center justify-between">
+                <span>@{b.handle}</span>
+                <button onClick={() => unblock(b.handle)} className="btn-secondary text-xs px-3 py-1">Unblock</button>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+
+      <div className="card mb-4">
+        <h2 className="font-semibold mb-3">Help and legal</h2>
+        <div className="space-y-2 text-sm">
+          <p><Link to="/privacy" className="text-stub-accent hover:underline">Privacy Policy</Link></p>
+          <p><Link to="/terms" className="text-stub-accent hover:underline">Terms of Use</Link></p>
+          <p className="text-gray-400">Contact: <a href={`mailto:${SUPPORT_EMAIL}`} className="text-stub-accent hover:underline">{SUPPORT_EMAIL}</a></p>
+        </div>
+      </div>
+
+      <button onClick={() => { logout(); navigate('/'); }} className="btn-secondary w-full text-sm text-stub-red border-stub-red/30 mb-8">
         Log Out
       </button>
+
+      <div className="card mb-8 border-stub-red/30">
+        <h2 className="font-semibold mb-2 text-stub-red">Delete account</h2>
+        <p className="text-gray-400 text-sm mb-3">
+          This permanently deletes your profile, stubs, photos, collections, follows and reactions. It can't be undone.
+        </p>
+        <label htmlFor="confirm-delete" className="block text-xs text-gray-400 mb-1">Type DELETE to confirm</label>
+        <input
+          id="confirm-delete"
+          className="input-field text-sm mb-3"
+          value={confirmText}
+          onChange={(e) => setConfirmText(e.target.value)}
+          autoCapitalize="characters"
+          autoComplete="off"
+        />
+        <button
+          onClick={deleteAccount}
+          disabled={confirmText !== 'DELETE' || deleting}
+          className="btn-secondary w-full text-sm text-stub-red border-stub-red/30 disabled:opacity-40"
+        >
+          {deleting ? 'Deleting...' : 'Delete my account'}
+        </button>
+      </div>
     </div>
   );
 }

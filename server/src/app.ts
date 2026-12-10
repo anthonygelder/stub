@@ -19,6 +19,7 @@ import userRoutes from './routes/user.routes';
 import uploadRoutes from './routes/upload.routes';
 import mediaRoutes from './routes/media.routes';
 import inboundRoutes from './routes/inbound.routes';
+import moderationRoutes from './routes/moderation.routes';
 import { optionalAuth } from './middleware/auth';
 import { errorHandler, notFound } from './middleware/errorHandler';
 import passport from './middleware/passport';
@@ -33,9 +34,10 @@ export function createApp() {
   app.use(
     cors({
       origin: (origin, cb) => {
-        // Allow same-origin / non-browser requests (no Origin header) and the configured client.
+        // Allow same-origin / non-browser requests (no Origin header), the configured client,
+        // and the iOS app's WebView origin (capacitor://localhost).
         // Disallowed origins get no CORS headers (browser blocks them) rather than a 500.
-        cb(null, !origin || origin === config.clientUrl);
+        cb(null, !origin || config.allowedOrigins.includes(origin));
       },
     }),
   );
@@ -59,6 +61,7 @@ export function createApp() {
   app.use('/api/upload', uploadRoutes);
   app.use('/media', mediaRoutes);
   app.use('/api/inbound', inboundRoutes);
+  app.use('/api/moderation', moderationRoutes);
 
   // Serve client build in production
   if (config.nodeEnv === 'production') {

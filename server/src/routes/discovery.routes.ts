@@ -1,5 +1,6 @@
 import { Router } from 'express';
-import { optionalAuth } from '../middleware/auth';
+import { optionalAuth, AuthRequest } from '../middleware/auth';
+import { getHiddenUserIds } from '../services/moderation.service';
 import { asyncHandler } from '../middleware/asyncHandler';
 import * as discoveryService from '../services/discovery.service';
 
@@ -15,8 +16,9 @@ router.get('/shared/:handle', optionalAuth, asyncHandler(async (req, res) => {
   res.json(await discoveryService.getSharedEvents(myHandle, req.params.handle));
 }));
 
-router.get('/from/:eventId', optionalAuth, asyncHandler(async (req, res) => {
-  res.json(await discoveryService.getWhoElseWasThere(req.params.eventId));
+router.get('/from/:eventId', optionalAuth, asyncHandler(async (req: AuthRequest, res) => {
+  const hidden = await getHiddenUserIds(req.userId);
+  res.json(await discoveryService.getWhoElseWasThere(req.params.eventId, hidden));
 }));
 
 export default router;

@@ -5,6 +5,8 @@ import { v4 as uuid } from 'uuid';
 import { prisma } from '../lib/prisma';
 import { config } from '../config';
 import { storeOAuthCode, consumeOAuthCode } from '../lib/redis';
+import { verifyAppleIdentityToken } from '../lib/appleAuth';
+import { findOrCreateOAuthUser } from './oauth.service';
 
 const SALT_ROUNDS = 10;
 
@@ -126,6 +128,31 @@ export async function exchangeOAuthCode(code: string) {
     data: { refreshToken: tokens.refreshToken },
   });
 
+  return { user: { id: user.id, email: user.email, handle: user.handle, displayName: user.displayName }, ...tokens };
+}
+
+// Native Sign in with Apple: the iOS app sends Apple's identity token; we verify it
+// and sign the user in (creating or linking the account by Apple ID, then email).
+export async function signInWithApple(data: { identityToken: string; givenName?: string; familyName?: string }) {
+  const identity = await verifyAppleIdentityToken(data.identityToken, [
+    config.oauth.apple.bundleId,
+    config.oauth.apple.clientId,
+  ]);
+
+  const existing = await prisma.user.findFirst({ where: { appleId: identity.sub } });
+  let user = existing;
+  if (!user) {
+    // Apple only shares the email on the first sign-in; it's required to create an account.
+    if (!identity.email) throw new AuthError('Apple did not share an email address', 400, 'APPLE_EMAIL_MISSING');
+    const name = [data.givenName, data.familyName].filter(Boolean).join(' ').trim();
+    user = await findOrCreateOAuthUser('apple', identity.sub, {
+      email: identity.email,
+      displayName: name || identity.email.split('@')[0],
+    });
+  }
+
+  const tokens = generateTokens(user.id);
+  await prisma.user.update({ where: { id: user.id }, data: { refreshToken: tokens.refreshToken } });
   return { user: { id: user.id, email: user.email, handle: user.handle, displayName: user.displayName }, ...tokens };
 }
 

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { isNativeApp, WEB_ORIGIN } from '../lib/platform';
 
 interface ShareButtonProps {
   stubId: string;
@@ -9,7 +10,15 @@ export function ShareButton({ stubId, label = 'Share' }: ShareButtonProps) {
   const [copied, setCopied] = useState(false);
 
   const handleShare = async () => {
-    const url = `${window.location.origin}/${stubId}`;
+    const url = `${WEB_ORIGIN}/${stubId}`;
+    if (isNativeApp) {
+      // Native iOS share sheet.
+      try {
+        const { Share } = await import('@capacitor/share');
+        await Share.share({ title: 'Stub', url });
+      } catch { /* user cancelled share */ }
+      return;
+    }
     if (navigator.share) {
       try { await navigator.share({ title: 'Stub', url }); } catch { /* user cancelled share */ }
     } else {

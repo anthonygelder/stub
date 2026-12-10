@@ -4,6 +4,7 @@ import { authenticate, AuthRequest, optionalAuth } from '../middleware/auth';
 import { asyncHandler } from '../middleware/asyncHandler';
 import * as stubService from '../services/stub.service';
 import { fanoutOnStubCreate } from '../services/feed.service';
+import { anyObjectionable } from '../lib/contentFilter';
 
 const router = Router();
 
@@ -26,6 +27,9 @@ const createStubSchema = z.object({
 
 router.post('/', authenticate, asyncHandler(async (req: AuthRequest, res) => {
   const data = createStubSchema.parse(req.body);
+  if (anyObjectionable([data.title, data.subtitle, data.venueName, data.venueCity, data.personalData])) {
+    return res.status(422).json({ error: 'This stub contains language that isn\'t allowed on Stub.', code: 'CONTENT_REJECTED' });
+  }
   const stub = await stubService.createStub(req.userId!, data);
   res.status(201).json({ stub: { id: stub.id, personalData: stub.personalData, visibility: stub.visibility, createdAt: stub.createdAt }, event: stub.event });
   fanoutOnStubCreate(req.userId!, stub.id).catch(err => console.error('Fan-out failed:', err));

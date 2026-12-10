@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { api } from '../api/client';
 import { StubCard } from '../components/StubCard';
 import { FollowButton } from '../components/FollowButton';
+import { ReportMenu } from '../components/ReportMenu';
 import { useAuth } from '../store/auth';
 
 const DEMO_STUBS = [
@@ -118,7 +119,10 @@ export function ProfilePage() {
           <div className="flex items-center gap-3">
             <h1 className="text-2xl font-bold">{handle || user?.displayName || 'Profile'}</h1>
             {handle && user && handle !== user.handle && (
-              <FollowButton handle={handle} isFollowing={false} />
+              <>
+                <FollowButton handle={handle} isFollowing={false} />
+                <ReportMenu target={{ type: 'user', id: handle }} ownerHandle={handle} />
+              </>
             )}
           </div>
           <p className="text-gray-500 text-sm">{stubs?.length || 0} stubs</p>
@@ -156,7 +160,7 @@ export function ProfilePage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: i * 0.05, duration: 0.3 }}
             >
-              <StubCard stub={stub} />
+              <StubCard stub={stub} ownerHandle={handle} />
             </motion.div>
           ))}
         </div>

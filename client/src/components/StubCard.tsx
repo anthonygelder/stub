@@ -2,6 +2,8 @@ import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { api } from '../api/client';
 import { ShareButton } from './ShareButton';
+import { ReportMenu } from './ReportMenu';
+import { assetUrl } from '../lib/platform';
 
 interface StubCardProps {
   stub: {
@@ -9,6 +11,8 @@ interface StubCardProps {
     generatedImageUrl?: string;
     personalData: any;
     createdAt: string;
+    userId?: string;
+    user?: { id: string; handle: string; displayName?: string };
     event: {
       id: string;
       type: string;
@@ -18,6 +22,8 @@ interface StubCardProps {
       eventDate: string;
     };
   };
+  /** Owner's handle when the stub isn't the viewer's own (enables report/block). */
+  ownerHandle?: string;
 }
 
 const TYPE_CONFIG: Record<string, {
@@ -107,7 +113,7 @@ function ReactionBar({ stubId, accent }: { stubId: string; accent: string }) {
   );
 }
 
-export function StubCard({ stub }: StubCardProps) {
+export function StubCard({ stub, ownerHandle }: StubCardProps) {
   const event = stub.event;
   const typeConfig = TYPE_CONFIG[event.type] || TYPE_CONFIG.custom;
   const date = new Date(event.eventDate);
@@ -166,7 +172,7 @@ export function StubCard({ stub }: StubCardProps) {
 
           {/* Generated image */}
           {stub.generatedImageUrl && (
-            <img src={stub.generatedImageUrl} alt="" className="w-full rounded-xl mb-4" loading="lazy" />
+            <img src={assetUrl(stub.generatedImageUrl)} alt="" className="w-full rounded-xl mb-4" loading="lazy" />
           )}
 
           {/* Main event title */}
@@ -252,7 +258,14 @@ export function StubCard({ stub }: StubCardProps) {
                 />
               ))}
             </div>
-            <ShareButton stubId={stub.id} />
+            <div className="flex items-center gap-1">
+              <ShareButton stubId={stub.id} />
+              <ReportMenu
+                target={{ type: 'stub', id: stub.id }}
+                ownerHandle={ownerHandle || stub.user?.handle}
+                ownerId={stub.userId || stub.user?.id}
+              />
+            </div>
           </div>
 
           {/* Reactions */}
