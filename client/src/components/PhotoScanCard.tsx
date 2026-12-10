@@ -2,8 +2,8 @@ import { useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { api } from '../api/client';
 import {
-  readPhotoPoints, matchToImportItem, visitToImportItem,
-  type Detection, type ScanResponse, type PhotoPoint,
+  readPhotoPoints, pointsNearVenues, matchToImportItem, visitToImportItem,
+  type Detection, type ScanResponse, type PhotoPoint, type VenueArea,
 } from '../lib/photoScan';
 
 type Phase =
@@ -60,12 +60,20 @@ export function PhotoScanCard() {
     setError('');
     try {
       setPhase({ kind: 'reading', done: 0, total: files.length });
-      const { points, read, withLocation } = await readPhotoPoints(files, (done, total) =>
+      const { points: allPoints, read, withLocation } = await readPhotoPoints(files, (done, total) =>
         setPhase({ kind: 'reading', done, total }));
+
+      // Filter on the device: only photos taken near a known venue are sent,
+      // and only their location and time, never the photos themselves.
+      let points: PhotoPoint[] = [];
+      if (allPoints.length) {
+        const { data: venueData } = await api.get<{ venues: VenueArea[] }>('/import/photos/venues');
+        points = pointsNearVenues(allPoints, venueData.venues);
+      }
 
       let scan: ScanResponse = {
         detections: [],
-        stats: { photos: points.length, atVenues: 0, games: 0, concerts: 0, concertsEnabled: true },
+        stats: { photos: allPoints.length, atVenues: 0, games: 0, concerts: 0, concertsEnabled: true, skippedVisits: 0 },
       };
       if (points.length) {
         setPhase({ kind: 'scanning' });
@@ -80,6 +88,7 @@ export function PhotoScanCard() {
               games: scan.stats.games + data.stats.games,
               concerts: scan.stats.concerts + data.stats.concerts,
               concertsEnabled: data.stats.concertsEnabled,
+              skippedVisits: (scan.stats.skippedVisits ?? 0) + (data.stats.skippedVisits ?? 0),
             },
           };
         }
@@ -87,8 +96,10 @@ export function PhotoScanCard() {
       }
       setSelected(defaultSelection(scan.detections));
       setPhase({ kind: 'results', read, withLocation, scan });
-    } catch {
-      setError('Something went wrong scanning your photos. Please try again.');
+    } catch (err: any) {
+      setError(err?.response?.status === 429
+        ? "You've scanned a lot of photos in the last hour. Please try again later."
+        : 'Something went wrong scanning your photos. Please try again.');
       setPhase({ kind: 'idle' });
     }
   };
@@ -179,6 +190,12 @@ function ScanResults({ phase, selected, onToggle, onImport, onRescan }: {
       )}
       {withLocation > 0 && detections.length === 0 && (
         <p className="text-sm text-gray-300 mb-4">No photos were taken at a venue we know yet.</p>
+      )}
+      {(stats.skippedVisits ?? 0) > 0 && (
+        <p className="text-xs text-gray-500 mb-3">
+          These are your most recent venue visits. {stats.skippedVisits} older visit{stats.skippedVisits !== 1 ? 's weren\'t' : ' wasn\'t'} checked;
+          pick just the older photos to scan {stats.skippedVisits !== 1 ? 'them' : 'it'}.
+        </p>
       )}
       {!stats.concertsEnabled && detections.length > 0 && (
         <p className="text-xs text-gray-500 mb-3">Concert lookup isn't set up on this server yet, so only games are matched.</p>

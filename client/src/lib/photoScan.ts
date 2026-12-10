@@ -77,6 +77,29 @@ export async function readPhotoPoints(
   return { points: [...seen.values()], read: files.length, withLocation };
 }
 
+export interface VenueArea {
+  lat: number;
+  lng: number;
+  radiusM: number;
+}
+
+function distanceMeters(aLat: number, aLng: number, bLat: number, bLng: number): number {
+  const R = 6371000;
+  const toRad = (d: number) => (d * Math.PI) / 180;
+  const dLat = toRad(bLat - aLat);
+  const dLng = toRad(bLng - aLng);
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(aLat)) * Math.cos(toRad(bLat)) * Math.sin(dLng / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(h));
+}
+
+/**
+ * Keep only points taken near a known venue. Runs on the device, so the
+ * location of a photo taken anywhere else (home, work) never leaves the phone.
+ */
+export function pointsNearVenues(points: PhotoPoint[], venues: VenueArea[]): PhotoPoint[] {
+  return points.filter((p) => venues.some((v) => distanceMeters(p.lat, p.lng, v.lat, v.lng) <= v.radiusM));
+}
+
 export interface EventMatch {
   kind: 'sports' | 'concert';
   venue: { name: string; city: string };
@@ -99,7 +122,11 @@ export interface Detection {
 
 export interface ScanResponse {
   detections: Detection[];
-  stats: { photos: number; atVenues: number; games: number; concerts: number; concertsEnabled: boolean };
+  stats: {
+    photos: number; atVenues: number; games: number; concerts: number; concertsEnabled: boolean;
+    /** Older venue visits the server skipped because the scan hit its per-scan cap. */
+    skippedVisits?: number;
+  };
 }
 
 const cityOnly = (city: string) => city.split(',')[0].trim();

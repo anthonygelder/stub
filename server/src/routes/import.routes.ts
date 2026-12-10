@@ -3,7 +3,8 @@ import { z } from 'zod';
 import { authenticate, AuthRequest } from '../middleware/auth';
 import { asyncHandler } from '../middleware/asyncHandler';
 import * as importService from '../services/import.service';
-import { scanPhotoPoints } from '../services/photo-scan.service';
+import { scanPhotoPoints, venueAreas } from '../services/photo-scan.service';
+import { photoScanLimiter } from '../middleware/rateLimiter';
 
 const router = Router();
 
@@ -43,7 +44,13 @@ const photoScanSchema = z.object({
   })).min(1).max(5000),
 });
 
-router.post('/photos/scan', authenticate, asyncHandler(async (req: AuthRequest, res) => {
+// Venue areas for on-device filtering. Public data, cacheable.
+router.get('/photos/venues', authenticate, (_req, res) => {
+  res.setHeader('Cache-Control', 'private, max-age=86400');
+  res.json({ venues: venueAreas() });
+});
+
+router.post('/photos/scan', authenticate, photoScanLimiter, asyncHandler(async (req: AuthRequest, res) => {
   const { points } = photoScanSchema.parse(req.body);
   res.json(await scanPhotoPoints(points));
 }));

@@ -42,6 +42,7 @@ function pickPhotos(n: number) {
 describe('PhotoScanCard', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    (api.get as any).mockResolvedValue({ data: { venues: [{ lat: 39.6654, lng: -105.2057, radiusM: 600 }] } });
     let i = 0;
     (exifr.parse as any).mockImplementation(async () => ({
       latitude: 39.6654, longitude: -105.2057 + (i++) * 0.001,
@@ -107,6 +108,27 @@ describe('PhotoScanCard', () => {
     expect(box(/Taylor Swift/).checked).toBe(true);
     expect(box(/girl in red/).checked).toBe(false);
     expect(box(/Act A/).checked).toBe(false);
+  });
+
+  it('never sends the location of photos taken away from a known venue', async () => {
+    let i = 0;
+    (exifr.parse as any).mockImplementation(async () => (i++ === 0
+      ? { latitude: 39.6654, longitude: -105.2057, DateTimeOriginal: new Date(2024, 5, 14, 21, 30) } // at the venue
+      : { latitude: 40.7178, longitude: -74.0431, DateTimeOriginal: new Date(2024, 5, 15, 9, 0) })); // somewhere else
+    (api.post as any).mockResolvedValue({ data: { detections: [], stats: { photos: 1, atVenues: 1, games: 0, concerts: 0, concertsEnabled: true } } });
+    render(<BrowserRouter><PhotoScanCard /></BrowserRouter>);
+    pickPhotos(3);
+    await waitFor(() => expect(api.post).toHaveBeenCalled());
+    const [, body] = (api.post as any).mock.calls[0];
+    expect(body.points).toEqual([{ lat: 39.6654, lng: -105.2057, localDate: '2024-06-14', localTime: '21:30' }]);
+  });
+
+  it('sends nothing when no photo was taken near a venue', async () => {
+    (exifr.parse as any).mockResolvedValue({ latitude: 40.7178, longitude: -74.0431, DateTimeOriginal: new Date(2024, 5, 15, 9, 0) });
+    render(<BrowserRouter><PhotoScanCard /></BrowserRouter>);
+    pickPhotos(2);
+    await waitFor(() => expect(screen.getByText(/no photos were taken at a venue we know yet/i)).toBeDefined());
+    expect(api.post).not.toHaveBeenCalled();
   });
 
   it('explains when photos have no location', async () => {

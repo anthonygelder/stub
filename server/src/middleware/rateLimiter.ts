@@ -1,4 +1,5 @@
-import rateLimit, { Store } from 'express-rate-limit';
+import rateLimit, { ipKeyGenerator, Store } from 'express-rate-limit';
+import { config } from '../config';
 import { RedisStore } from 'rate-limit-redis';
 import { redis } from '../lib/redis';
 
@@ -44,4 +45,16 @@ export const uploadLimiter = rateLimit({
   legacyHeaders: false,
   store: makeStore(),
   message: { error: 'Too many uploads, please try again later.' },
+});
+
+// Photo scans call TheSportsDB and setlist.fm, so cap them per signed-in user.
+// Mount after `authenticate` so req.userId is set.
+export const photoScanLimiter = rateLimit({
+  windowMs: 60 * 60 * 1000, // 1 hour
+  limit: () => config.photoScan.hourlyLimit,
+  keyGenerator: (req) => (req as any).userId ?? ipKeyGenerator(req.ip ?? ''),
+  standardHeaders: true,
+  legacyHeaders: false,
+  store: makeStore(),
+  message: { error: 'Too many photo scans. Please try again in an hour.' },
 });

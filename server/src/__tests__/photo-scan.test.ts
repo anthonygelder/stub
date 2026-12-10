@@ -205,3 +205,49 @@ describe('importing scan results', () => {
     expect(res.body.stubs[0].event).toMatchObject({ title: 'Headliner', subtitle: 'Headliner Tour', externalId: 's2' });
   });
 });
+
+describe('scan limits', () => {
+  it('looks up only the most recent visits, up to the per-scan cap', async () => {
+    const saved = config.photoScan.maxVisits;
+    config.photoScan.maxVisits = 2;
+    try {
+      const res = await scan([
+        { ...SOLDIER_FIELD, localDate: '2024-10-06', localTime: '12:40' },
+        { ...SOLDIER_FIELD, localDate: '2024-09-08', localTime: '12:40' },
+        { ...RED_ROCKS, localDate: '2024-06-14', localTime: '21:30' },
+      ]);
+      expect(res.status).toBe(200);
+      expect(res.body.detections.map((d: any) => d.date)).toEqual(['2024-10-06', '2024-09-08']);
+      expect(res.body.stats.skippedVisits).toBe(1);
+      // The skipped Red Rocks visit triggered no setlist lookups.
+      expect(calls.some((c) => c.includes('Morrison'))).toBe(false);
+    } finally {
+      config.photoScan.maxVisits = saved;
+    }
+  });
+
+  it('limits how many scans one user can run per hour', async () => {
+    const saved = config.photoScan.hourlyLimit;
+    config.photoScan.hourlyLimit = 2;
+    try {
+      const point = [{ ...NOWHERE, localDate: '2024-10-06', localTime: '18:00' }];
+      expect((await scan(point)).status).toBe(200);
+      expect((await scan(point)).status).toBe(200);
+      const third = await scan(point);
+      expect(third.status).toBe(429);
+      expect(third.body.error).toMatch(/too many photo scans/i);
+    } finally {
+      config.photoScan.hourlyLimit = saved;
+    }
+  });
+});
+
+describe('GET /api/import/photos/venues', () => {
+  it('returns venue areas for filtering on the device', async () => {
+    expect((await request(app).get('/api/import/photos/venues')).status).toBe(401);
+    const res = await request(app).get('/api/import/photos/venues').set('Authorization', `Bearer ${token}`);
+    expect(res.status).toBe(200);
+    expect(res.body.venues.length).toBeGreaterThan(100);
+    expect(Object.keys(res.body.venues[0]).sort()).toEqual(['lat', 'lng', 'radiusM']);
+  });
+});

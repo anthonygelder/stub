@@ -88,6 +88,14 @@ export function findVenues(lat: number, lng: number, venues: Venue[] = VENUES): 
     .map((x) => x.v);
 }
 
+/**
+ * Venue centres and match radii, for the app to filter photos on the device:
+ * only photos taken near a known venue are ever sent to the server.
+ */
+export function venueAreas(): { lat: number; lng: number; radiusM: number }[] {
+  return VENUES.map((v) => ({ lat: v.lat, lng: v.lng, radiusM: v.radiusM ?? VENUE_RADIUS_M }));
+}
+
 const venueKey = (v: { name: string; city: string }) => `${v.name}|${v.city}`;
 
 /**
@@ -310,7 +318,11 @@ export async function findConcerts(venue: Venue, date: string): Promise<EventMat
 
 export async function scanPhotoPoints(points: PhotoPoint[]): Promise<{
   detections: Detection[];
-  stats: { photos: number; atVenues: number; games: number; concerts: number; concertsEnabled: boolean };
+  stats: {
+    photos: number; atVenues: number; games: number; concerts: number; concertsEnabled: boolean;
+    /** Venue visits not looked up because the scan hit config.photoScan.maxVisits. */
+    skippedVisits: number;
+  };
 }> {
   // Group photos into visits by (nearest venue, local date), remembering every
   // venue in range so neighbouring venues get checked too.
@@ -325,8 +337,13 @@ export async function scanPhotoPoints(points: PhotoPoint[]): Promise<{
     visits.set(key, visit);
   }
 
+  // Look up the most recent visits first, and only up to the per-scan cap.
+  const ordered = [...visits.values()].sort((a, b) => b.points[0].localDate.localeCompare(a.points[0].localDate));
+  const toCheck = ordered.slice(0, config.photoScan.maxVisits);
+  const skippedVisits = ordered.length - toCheck.length;
+
   const detections: Detection[] = [];
-  for (const { nearest, candidates, points: pts } of visits.values()) {
+  for (const { nearest, candidates, points: pts } of toCheck) {
     const times = pts.map((p) => p.localTime).filter(Boolean).sort() as string[];
     const dates = [...new Set(pts.flatMap(candidateDates))];
     let matches: EventMatch[] = [];
@@ -375,6 +392,7 @@ export async function scanPhotoPoints(points: PhotoPoint[]): Promise<{
       games: merged.reduce((n, d) => n + d.matches.filter((m) => m.kind === 'sports').length, 0),
       concerts: merged.reduce((n, d) => n + d.matches.filter((m) => m.kind === 'concert').length, 0),
       concertsEnabled: Boolean(config.setlistFm.apiKey),
+      skippedVisits,
     },
   };
 }
