@@ -72,6 +72,13 @@ export const config = {
     apiKey: process.env.SETLISTFM_API_KEY || '',
     baseUrl: process.env.SETLISTFM_BASE_URL || 'https://api.setlist.fm/rest/1.0',
   },
+  ticketScan: {
+    // Reading ticket photos uses Claude (vision). Without a key the feature is off.
+    anthropicApiKey: process.env.ANTHROPIC_API_KEY || '',
+    model: process.env.TICKET_SCAN_MODEL || 'claude-opus-5-5',
+    // Scans allowed per user per hour (each one is a paid API call).
+    hourlyLimit: Number(process.env.TICKET_SCAN_HOURLY_LIMIT) || 20,
+  },
   storage: {
     driver: process.env.STORAGE_DRIVER || 'local', // 'local' | 's3'
     s3: {

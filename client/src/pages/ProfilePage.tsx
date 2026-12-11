@@ -1,8 +1,11 @@
+import { useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { motion } from 'framer-motion';
 import { api } from '../api/client';
 import { StubCard } from '../components/StubCard';
+import { StubGrid } from '../components/StubGrid';
+import { StatsPanel } from '../components/StatsPanel';
 import { FollowButton } from '../components/FollowButton';
 import { ReportMenu } from '../components/ReportMenu';
 import { useAuth } from '../store/auth';
@@ -49,9 +52,87 @@ const DEMO_STUBS = [
   },
 ];
 
+type View = 'list' | 'grid';
+const VIEW_KEY = 'stub:collectionView';
+
+function useCollectionView(): [View, (v: View) => void] {
+  const [view, setView] = useState<View>(() => {
+    try { return localStorage.getItem(VIEW_KEY) === 'grid' ? 'grid' : 'list'; } catch { return 'list'; }
+  });
+  const choose = (v: View) => {
+    setView(v);
+    try { localStorage.setItem(VIEW_KEY, v); } catch { /* private mode */ }
+  };
+  return [view, choose];
+}
+
+function Tabs({ tab, onChange }: { tab: 'stubs' | 'stats'; onChange: (t: 'stubs' | 'stats') => void }) {
+  const option = (t: 'stubs' | 'stats', label: string) => (
+    <button
+      type="button"
+      role="tab"
+      aria-selected={tab === t}
+      onClick={() => onChange(t)}
+      className={`px-1 pb-2 text-sm font-semibold border-b-2 transition-colors ${
+        tab === t ? 'border-stub-accent text-white' : 'border-transparent text-gray-500 hover:text-gray-300'
+      }`}
+    >
+      {label}
+    </button>
+  );
+  return (
+    <div className="flex gap-6 border-b border-stub-border mb-4" role="tablist">
+      {option('stubs', 'Stubs')}
+      {option('stats', 'Stats')}
+    </div>
+  );
+}
+
+function ViewToggle({ view, onChange }: { view: View; onChange: (v: View) => void }) {
+  const option = (v: View, label: string, icon: string) => (
+    <button
+      type="button"
+      onClick={() => onChange(v)}
+      aria-pressed={view === v}
+      className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-colors ${
+        view === v ? 'bg-stub-border text-white' : 'text-gray-500 hover:text-gray-300'
+      }`}
+    >
+      <span aria-hidden>{icon}</span> {label}
+    </button>
+  );
+  return (
+    <div className="flex justify-end mb-4">
+      <div className="inline-flex gap-1 p-1 rounded-xl bg-stub-card border border-stub-border" role="group" aria-label="Collection view">
+        {option('list', 'List', '☰')}
+        {option('grid', 'Grid', '▦')}
+      </div>
+    </div>
+  );
+}
+
+function StubList({ stubs, ownerHandle }: { stubs: any[]; ownerHandle?: string }) {
+  return (
+    <div className="grid gap-4">
+      {stubs.map((stub: any, i: number) => (
+        <motion.div
+          key={stub.id}
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: i * 0.05, duration: 0.3 }}
+        >
+          <StubCard stub={stub} ownerHandle={ownerHandle} />
+        </motion.div>
+      ))}
+    </div>
+  );
+}
+
 export function ProfilePage() {
   const { handle } = useParams<{ handle: string }>();
   const { user } = useAuth();
+  const [view, setView] = useCollectionView();
+  const [tab, setTab] = useState<'stubs' | 'stats'>('stubs');
 
   const { data: stubs, isLoading, error } = useQuery({
     queryKey: ['stubs', handle],
@@ -96,18 +177,8 @@ export function ProfilePage() {
           </p>
         </div>
 
-        <div className="grid gap-4">
-          {DEMO_STUBS.map((stub, i) => (
-            <motion.div
-              key={stub.id}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: i * 0.05, duration: 0.3 }}
-            >
-              <StubCard stub={stub} />
-            </motion.div>
-          ))}
-        </div>
+        <ViewToggle view={view} onChange={setView} />
+        {view === 'grid' ? <StubGrid stubs={DEMO_STUBS} /> : <StubList stubs={DEMO_STUBS} />}
       </div>
     );
   }
@@ -152,18 +223,19 @@ export function ProfilePage() {
           )}
         </div>
       ) : (
-        <div className="grid gap-4">
-          {stubs.map((stub: any, i: number) => (
-            <motion.div
-              key={stub.id}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: i * 0.05, duration: 0.3 }}
-            >
-              <StubCard stub={stub} ownerHandle={handle} />
-            </motion.div>
-          ))}
-        </div>
+        <>
+          {handle && <Tabs tab={tab} onChange={setTab} />}
+          {tab === 'stats' && handle ? (
+            <StatsPanel handle={handle} />
+          ) : (
+            <>
+              <ViewToggle view={view} onChange={setView} />
+              {view === 'grid'
+                ? <StubGrid stubs={stubs} ownerHandle={handle} />
+                : <StubList stubs={stubs} ownerHandle={handle} />}
+            </>
+          )}
+        </>
       )}
     </div>
   );

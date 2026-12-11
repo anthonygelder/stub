@@ -4,7 +4,10 @@ import { authenticate, AuthRequest } from '../middleware/auth';
 import { asyncHandler } from '../middleware/asyncHandler';
 import * as importService from '../services/import.service';
 import { scanPhotoPoints, venueAreas } from '../services/photo-scan.service';
-import { photoScanLimiter } from '../middleware/rateLimiter';
+import { photoScanLimiter, ticketScanLimiter } from '../middleware/rateLimiter';
+import { scanTicket } from '../services/ticket-scan.service';
+import { ticketScanEnabled } from '../lib/ticket-reader';
+import { decodeImage } from '../lib/image';
 
 const router = Router();
 
@@ -24,7 +27,7 @@ const importItemSchema = z.object({
 });
 
 const batchSchema = z.object({
-  source: z.enum(['wallet_apple', 'wallet_google', 'email', 'manual', 'photos']),
+  source: z.enum(['wallet_apple', 'wallet_google', 'email', 'manual', 'photos', 'ticket']),
   items: z.array(importItemSchema).min(1).max(100),
 });
 
@@ -53,6 +56,17 @@ router.get('/photos/venues', authenticate, (_req, res) => {
 router.post('/photos/scan', authenticate, photoScanLimiter, asyncHandler(async (req: AuthRequest, res) => {
   const { points } = photoScanSchema.parse(req.body);
   res.json(await scanPhotoPoints(points));
+}));
+
+// Ticket scan: a photo of a physical ticket stub (base64 PNG/JPEG/WEBP, max 5 MB).
+// Returns a draft for the user to check; nothing is saved until they import it.
+router.get('/ticket/status', authenticate, (_req, res) => {
+  res.json({ enabled: ticketScanEnabled() });
+});
+
+router.post('/ticket/scan', authenticate, ticketScanLimiter, asyncHandler(async (req: AuthRequest, res) => {
+  const image = decodeImage(req.body?.image);
+  res.json(await scanTicket(image));
 }));
 
 router.get('/drafts', authenticate, asyncHandler(async (req: AuthRequest, res) => {
