@@ -69,3 +69,35 @@ describe('Logout revocation', () => {
     expect(after.status).toBe(401);
   });
 });
+
+describe('OAuth code exchange without Redis', () => {
+  beforeEach(clean);
+
+  it('still signs in when Redis is unreachable, and the code stays single-use', async () => {
+    const { redis } = await import('../lib/redis');
+    const reg = await request(app).post('/api/auth/register').send({
+      email: 'noredis@stub.app', handle: 'noredis', displayName: 'No Redis', password: 'password123',
+    });
+    const userId = reg.body.user.id;
+
+    const realStatus = redis.status;
+    (redis as any).status = 'reconnecting';
+    try {
+      const code = await authService.createOAuthCode(userId);
+      const res = await request(app).post('/api/auth/exchange').send({ code });
+      expect(res.status).toBe(200);
+      expect(res.body.user.id).toBe(userId);
+
+      const res2 = await request(app).post('/api/auth/exchange').send({ code });
+      expect(res2.status).toBe(400);
+    } finally {
+      (redis as any).status = realStatus;
+    }
+  });
+});
+
+describe('Proxy trust', () => {
+  it('trusts the one proxy in front of the app', () => {
+    expect(app.get('trust proxy')).toBe(1);
+  });
+});
