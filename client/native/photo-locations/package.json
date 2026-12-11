@@ -1,0 +1,14 @@
+{
+  "name": "@stub/photo-locations",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Capacitor plugin: where and when photos in the iOS library were taken, for Stub's photo scan.",
+  "license": "UNLICENSED",
+  "files": ["ios/Sources", "Package.swift", "StubPhotoLocations.podspec"],
+  "capacitor": {
+    "ios": { "src": "ios" }
+  },
+  "peerDependencies": {
+    "@capacitor/core": "^7.0.0"
+  }
+}

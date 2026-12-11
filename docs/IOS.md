@@ -33,12 +33,30 @@ In Xcode:
 2. Info > URL Types: add a URL scheme `stubapp` (must match `IOS_URL_SCHEME`).
 3. Info.plist: add
    - `NSCameraUsageDescription`: "Stub uses the camera to photograph your tickets."
-   - `NSPhotoLibraryUsageDescription`: "Stub lets you add photos of your tickets and events."
+   - `NSPhotoLibraryUsageDescription`: "Stub checks where and when your photos were
+     taken to find games and concerts you went to, and lets you add photos of your
+     tickets and events. Your photos stay on your phone."
+   - `PHPhotoLibraryPreventAutomaticLimitedAccessAlert` = YES (the Import page has
+     its own "Choose more photos" button, so iOS shouldn't also prompt on launch).
    - `ITSAppUsesNonExemptEncryption` = NO (the app only uses standard HTTPS).
 4. Assets > AppIcon: add the 1024 x 1024 icon.
 5. Run on a phone and check: sign up, Google sign-in returns to the app,
    Sign in with Apple, add a stub, report and block, delete account.
 6. Product > Archive, then Distribute App > App Store Connect > Upload.
+
+### Photo scan (native plugin)
+
+The Import page's "Scan My Photo Library" uses a small plugin in this repo,
+`client/native/photo-locations` (Swift). It's an npm dependency of the client, so
+`npx cap sync ios` adds it to the Xcode project automatically; there's nothing
+to copy by hand. It reads only each photo's location and capture time
+(`PHAsset`), never image data, and the app sends the server only the points
+taken at a known venue.
+
+To check it on a phone: take or keep a photo with location on at a stadium or
+venue in `server/src/data/venues.json` (or AirDrop one in), tap **Scan My Photo
+Library**, try both **Allow Full Access** and **Limit Access**, and confirm the
+game or show is found. Then turn access off in Settings and check the message.
 
 ## 4. App Store Connect
 

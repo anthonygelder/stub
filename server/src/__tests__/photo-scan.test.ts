@@ -248,6 +248,9 @@ describe('GET /api/import/photos/venues', () => {
     const res = await request(app).get('/api/import/photos/venues').set('Authorization', `Bearer ${token}`);
     expect(res.status).toBe(200);
     expect(res.body.venues.length).toBeGreaterThan(100);
-    expect(Object.keys(res.body.venues[0]).sort()).toEqual(['lat', 'lng', 'radiusM']);
+    for (const v of res.body.venues) expect(Object.keys(v).sort()).toEqual(['lat', 'lng', 'radiusM', 'tz']);
+    // Time zones let the iPhone app turn photo instants into local times.
+    expect(res.body.venues.find((v: any) => v.lat === 41.86234)).toMatchObject({ radiusM: 600, tz: 'America/Chicago' }); // Soldier Field
+    expect(res.body.venues.find((v: any) => v.lat === 33.67598)).toMatchObject({ radiusM: 1500, tz: 'America/Los_Angeles' }); // Empire Polo Club
   });
 });

@@ -18,6 +18,7 @@
     "@capacitor/browser": "^7.0.0",
     "@capacitor/core": "^7.0.0",
     "@capacitor/share": "^7.0.0",
+    "@stub/photo-locations": "file:native/photo-locations",
     "@tanstack/react-query": "^5.40.0",
     "axios": "^1.7.0",
     "exifr": "^7.1.3",

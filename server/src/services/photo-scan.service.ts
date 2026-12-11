@@ -20,6 +20,7 @@ export interface Venue {
   teams: { league: string; name: string }[];
   aliases?: string[];
   radiusM?: number;
+  tz: string; // IANA zone, e.g. America/Chicago
 }
 
 export interface PhotoPoint {
@@ -89,11 +90,12 @@ export function findVenues(lat: number, lng: number, venues: Venue[] = VENUES): 
 }
 
 /**
- * Venue centres and match radii, for the app to filter photos on the device:
- * only photos taken near a known venue are ever sent to the server.
+ * Venue centres, match radii and time zones, for the app to filter photos on the
+ * device: only photos taken near a known venue are ever sent to the server. The
+ * iPhone app reads photo times as instants and uses `tz` to get the local time.
  */
-export function venueAreas(): { lat: number; lng: number; radiusM: number }[] {
-  return VENUES.map((v) => ({ lat: v.lat, lng: v.lng, radiusM: v.radiusM ?? VENUE_RADIUS_M }));
+export function venueAreas(): { lat: number; lng: number; radiusM: number; tz: string }[] {
+  return VENUES.map((v) => ({ lat: v.lat, lng: v.lng, radiusM: v.radiusM ?? VENUE_RADIUS_M, tz: v.tz }));
 }
 
 const venueKey = (v: { name: string; city: string }) => `${v.name}|${v.city}`;

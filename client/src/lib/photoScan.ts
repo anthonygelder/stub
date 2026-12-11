@@ -81,6 +81,8 @@ export interface VenueArea {
   lat: number;
   lng: number;
   radiusM: number;
+  /** IANA time zone, e.g. America/Chicago. */
+  tz: string;
 }
 
 function distanceMeters(aLat: number, aLng: number, bLat: number, bLng: number): number {
@@ -98,6 +100,46 @@ function distanceMeters(aLat: number, aLng: number, bLat: number, bLng: number):
  */
 export function pointsNearVenues(points: PhotoPoint[], venues: VenueArea[]): PhotoPoint[] {
   return points.filter((p) => venues.some((v) => distanceMeters(p.lat, p.lng, v.lat, v.lng) <= v.radiusM));
+}
+
+/** The venue area a point falls in (nearest relative to its radius), if any. */
+export function areaFor(lat: number, lng: number, areas: VenueArea[]): VenueArea | null {
+  let best: VenueArea | null = null;
+  let bestScore = Infinity;
+  for (const a of areas) {
+    // Cheap reject before the trig: 0.02° latitude is ~2.2 km, wider than any radius.
+    if (Math.abs(lat - a.lat) > 0.02) continue;
+    const score = distanceMeters(lat, lng, a.lat, a.lng) / a.radiusM;
+    if (score <= 1 && score < bestScore) { best = a; bestScore = score; }
+  }
+  return best;
+}
+
+/** Wall-clock date and time of an instant in a time zone. */
+export function localDateTime(timestamp: number, timeZone: string): { localDate: string; localTime: string } {
+  const parts = Object.fromEntries(
+    new Intl.DateTimeFormat('en-CA', {
+      timeZone, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+    }).formatToParts(new Date(timestamp)).map((p) => [p.type, p.value]),
+  );
+  return { localDate: `${parts.year}-${parts.month}-${parts.day}`, localTime: `${parts.hour}:${parts.minute}` };
+}
+
+/**
+ * iPhone photo library: points are instants (iOS stores capture time as UTC).
+ * Keep those taken at a venue, on the device, and convert each to the venue's
+ * local time, which is what game and concert schedules use.
+ */
+export function libraryPointsAtVenues(
+  points: { lat: number; lng: number; timestamp: number }[],
+  areas: VenueArea[],
+): PhotoPoint[] {
+  const out: PhotoPoint[] = [];
+  for (const p of points) {
+    const area = areaFor(p.lat, p.lng, areas);
+    if (area) out.push({ lat: p.lat, lng: p.lng, ...localDateTime(p.timestamp, area.tz) });
+  }
+  return out;
 }
 
 export interface EventMatch {

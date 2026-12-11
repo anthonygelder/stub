@@ -10,6 +10,7 @@
         "name": "Arizona Cardinals"
       }
     ],
+    "tz": "America/Phoenix",
     "aliases": [
       "University of Phoenix Stadium"
     ]
@@ -28,7 +29,8 @@
         "league": "MLS",
         "name": "Atlanta United"
       }
-    ]
+    ],
+    "tz": "America/New_York"
   },
   {
     "name": "M&T Bank Stadium",
@@ -40,7 +42,8 @@
         "league": "NFL",
         "name": "Baltimore Ravens"
       }
-    ]
+    ],
+    "tz": "America/New_York"
   },
   {
     "name": "Highmark Stadium",
@@ -53,6 +56,7 @@
         "name": "Buffalo Bills"
       }
     ],
+    "tz": "America/New_York",
     "aliases": [
       "Ralph Wilson Stadium",
       "New Era Field",
@@ -73,7 +77,8 @@
         "league": "MLS",
         "name": "Charlotte FC"
       }
-    ]
+    ],
+    "tz": "America/New_York"
   },
   {
     "name": "Soldier Field",
@@ -89,7 +94,8 @@
         "league": "MLS",
         "name": "Chicago Fire"
       }
-    ]
+    ],
+    "tz": "America/Chicago"
   },
   {
     "name": "Paycor Stadium",
@@ -102,6 +108,7 @@
         "name": "Cincinnati Bengals"
       }
     ],
+    "tz": "America/New_York",
     "aliases": [
       "Paul Brown Stadium"
     ]
@@ -117,6 +124,7 @@
         "name": "Cleveland Browns"
       }
     ],
+    "tz": "America/New_York",
     "aliases": [
       "FirstEnergy Stadium",
       "Cleveland Browns Stadium"
@@ -133,6 +141,7 @@
         "name": "Dallas Cowboys"
       }
     ],
+    "tz": "America/Chicago",
     "aliases": [
       "Cowboys Stadium"
     ]
@@ -148,6 +157,7 @@
         "name": "Denver Broncos"
       }
     ],
+    "tz": "America/Denver",
     "aliases": [
       "Sports Authority Field at Mile High",
       "Broncos Stadium at Mile High",
@@ -164,7 +174,8 @@
         "league": "NFL",
         "name": "Detroit Lions"
       }
-    ]
+    ],
+    "tz": "America/New_York"
   },
   {
     "name": "Lambeau Field",
@@ -176,7 +187,8 @@
         "league": "NFL",
         "name": "Green Bay Packers"
       }
-    ]
+    ],
+    "tz": "America/Chicago"
   },
   {
     "name": "NRG Stadium",
@@ -189,6 +201,7 @@
         "name": "Houston Texans"
       }
     ],
+    "tz": "America/Chicago",
     "aliases": [
       "Reliant Stadium"
     ]
@@ -203,7 +216,8 @@
         "league": "NFL",
         "name": "Indianapolis Colts"
       }
-    ]
+    ],
+    "tz": "America/Indiana/Indianapolis"
   },
   {
     "name": "EverBank Stadium",
@@ -216,6 +230,7 @@
         "name": "Jacksonville Jaguars"
       }
     ],
+    "tz": "America/New_York",
     "aliases": [
       "TIAA Bank Field",
       "EverBank Field"
@@ -232,6 +247,7 @@
         "name": "Kansas City Chiefs"
       }
     ],
+    "tz": "America/Chicago",
     "aliases": [
       "GEHA Field at Arrowhead Stadium"
     ]
@@ -246,7 +262,8 @@
         "league": "NFL",
         "name": "Las Vegas Raiders"
       }
-    ]
+    ],
+    "tz": "America/Los_Angeles"
   },
   {
     "name": "SoFi Stadium",
@@ -262,7 +279,8 @@
         "league": "NFL",
         "name": "Los Angeles Chargers"
       }
-    ]
+    ],
+    "tz": "America/Los_Angeles"
   },
   {
     "name": "Hard Rock Stadium",
@@ -274,7 +292,8 @@
         "league": "NFL",
         "name": "Miami Dolphins"
       }
-    ]
+    ],
+    "tz": "America/New_York"
   },
   {
     "name": "U.S. Bank Stadium",
@@ -286,7 +305,8 @@
         "league": "NFL",
         "name": "Minnesota Vikings"
       }
-    ]
+    ],
+    "tz": "America/Chicago"
   },
   {
     "name": "Gillette Stadium",
@@ -302,7 +322,8 @@
         "league": "MLS",
         "name": "New England Revolution"
       }
-    ]
+    ],
+    "tz": "America/New_York"
   },
   {
     "name": "Caesars Superdome",
@@ -315,6 +336,7 @@
         "name": "New Orleans Saints"
       }
     ],
+    "tz": "America/Chicago",
     "aliases": [
       "Mercedes-Benz Superdome",
       "Louisiana Superdome"
@@ -334,7 +356,8 @@
         "league": "NFL",
         "name": "New York Jets"
       }
-    ]
+    ],
+    "tz": "America/New_York"
   },
   {
     "name": "Lincoln Financial Field",
@@ -346,7 +369,8 @@
         "league": "NFL",
         "name": "Philadelphia Eagles"
       }
-    ]
+    ],
+    "tz": "America/New_York"
   },
   {
     "name": "Acrisure Stadium",
@@ -359,6 +383,7 @@
         "name": "Pittsburgh Steelers"
       }
     ],
+    "tz": "America/New_York",
     "aliases": [
       "Heinz Field"
     ]
@@ -373,7 +398,8 @@
         "league": "NFL",
         "name": "San Francisco 49ers"
       }
-    ]
+    ],
+    "tz": "America/Los_Angeles"
   },
   {
     "name": "Lumen Field",
@@ -390,6 +416,7 @@
         "name": "Seattle Sounders"
       }
     ],
+    "tz": "America/Los_Angeles",
     "aliases": [
       "CenturyLink Field",
       "Qwest Field"
@@ -405,7 +432,8 @@
         "league": "NFL",
         "name": "Tampa Bay Buccaneers"
       }
-    ]
+    ],
+    "tz": "America/New_York"
   },
   {
     "name": "Nissan Stadium",
@@ -417,7 +445,8 @@
         "league": "NFL",
         "name": "Tennessee Titans"
       }
-    ]
+    ],
+    "tz": "America/Chicago"
   },
   {
     "name": "Northwest Stadium",
@@ -430,6 +459,7 @@
         "name": "Washington Commanders"
       }
     ],
+    "tz": "America/New_York",
     "aliases": [
       "FedExField",
       "FedEx Field"
@@ -445,7 +475,8 @@
         "league": "MLB",
         "name": "Arizona Diamondbacks"
       }
-    ]
+    ],
+    "tz": "America/Phoenix"
   },
   {
     "name": "Truist Park",
@@ -457,7 +488,8 @@
         "league": "MLB",
         "name": "Atlanta Braves"
       }
-    ]
+    ],
+    "tz": "America/New_York"
   },
   {
     "name": "Oriole Park at Camden Yards",
@@ -469,7 +501,8 @@
         "league": "MLB",
         "name": "Baltimore Orioles"
       }
-    ]
+    ],
+    "tz": "America/New_York"
   },
   {
     "name": "Fenway Park",
@@ -481,7 +514,8 @@
         "league": "MLB",
         "name": "Boston Red Sox"
       }
-    ]
+    ],
+    "tz": "America/New_York"
   },
   {
     "name": "Wrigley Field",
@@ -493,7 +527,8 @@
         "league": "MLB",
         "name": "Chicago Cubs"
       }
-    ]
+    ],
+    "tz": "America/Chicago"
   },
   {
     "name": "Rate Field",
@@ -506,6 +541,7 @@
         "name": "Chicago White Sox"
       }
     ],
+    "tz": "America/Chicago",
     "aliases": [
       "Guaranteed Rate Field",
       "U.S. Cellular Field"
@@ -521,7 +557,8 @@
         "league": "MLB",
         "name": "Cincinnati Reds"
       }
-    ]
+    ],
+    "tz": "America/New_York"
   },
   {
     "name": "Progressive Field",
@@ -533,7 +570,8 @@
         "league": "MLB",
         "name": "Cleveland Guardians"
       }
-    ]
+    ],
+    "tz": "America/New_York"
   },
   {
     "name": "Coors Field",
@@ -545,7 +583,8 @@
         "league": "MLB",
         "name": "Colorado Rockies"
       }
-    ]
+    ],
+    "tz": "America/Denver"
   },
   {
     "name": "Comerica Park",
@@ -557,7 +596,8 @@
         "league": "MLB",
         "name": "Detroit Tigers"
       }
-    ]
+    ],
+    "tz": "America/New_York"
   },
   {
     "name": "Daikin Park",
@@ -570,6 +610,7 @@
         "name": "Houston Astros"
       }
     ],
+    "tz": "America/Chicago",
     "aliases": [
       "Minute Maid Park"
     ]
@@ -584,7 +625,8 @@
         "league": "MLB",
         "name": "Kansas City Royals"
       }
-    ]
+    ],
+    "tz": "America/Chicago"
   },
   {
     "name": "Angel Stadium",
@@ -596,7 +638,8 @@
         "league": "MLB",
         "name": "Los Angeles Angels"
       }
-    ]
+    ],
+    "tz": "America/Los_Angeles"
   },
   {
     "name": "Dodger Stadium",
@@ -608,7 +651,8 @@
         "league": "MLB",
         "name": "Los Angeles Dodgers"
       }
-    ]
+    ],
+    "tz": "America/Los_Angeles"
   },
   {
     "name": "loanDepot park",
@@ -621,6 +665,7 @@
         "name": "Miami Marlins"
       }
     ],
+    "tz": "America/New_York",
     "aliases": [
       "Marlins Park"
     ]
@@ -636,6 +681,7 @@
         "name": "Milwaukee Brewers"
       }
     ],
+    "tz": "America/Chicago",
     "aliases": [
       "Miller Park"
     ]
@@ -650,7 +696,8 @@
         "league": "MLB",
         "name": "Minnesota Twins"
       }
-    ]
+    ],
+    "tz": "America/Chicago"
   },
   {
     "name": "Citi Field",
@@ -662,7 +709,8 @@
         "league": "MLB",
         "name": "New York Mets"
       }
-    ]
+    ],
+    "tz": "America/New_York"
   },
   {
     "name": "Yankee Stadium",
@@ -678,7 +726,8 @@
         "league": "MLS",
         "name": "New York City FC"
       }
-    ]
+    ],
+    "tz": "America/New_York"
   },
   {
     "name": "Oakland Coliseum",
@@ -691,6 +740,7 @@
         "name": "Oakland Athletics"
       }
     ],
+    "tz": "America/Los_Angeles",
     "aliases": [
       "RingCentral Coliseum",
       "Oakland-Alameda County Coliseum"
@@ -706,7 +756,8 @@
         "league": "MLB",
         "name": "Athletics"
       }
-    ]
+    ],
+    "tz": "America/Los_Angeles"
   },
   {
     "name": "Citizens Bank Park",
@@ -718,7 +769,8 @@
         "league": "MLB",
         "name": "Philadelphia Phillies"
       }
-    ]
+    ],
+    "tz": "America/New_York"
   },
   {
     "name": "PNC Park",
@@ -730,7 +782,8 @@
         "league": "MLB",
         "name": "Pittsburgh Pirates"
       }
-    ]
+    ],
+    "tz": "America/New_York"
   },
   {
     "name": "Petco Park",
@@ -742,7 +795,8 @@
         "league": "MLB",
         "name": "San Diego Padres"
       }
-    ]
+    ],
+    "tz": "America/Los_Angeles"
   },
   {
     "name": "Oracle Park",
@@ -755,6 +809,7 @@
         "name": "San Francisco Giants"
       }
     ],
+    "tz": "America/Los_Angeles",
     "aliases": [
       "AT&T Park"
     ]
@@ -770,6 +825,7 @@
         "name": "Seattle Mariners"
       }
     ],
+    "tz": "America/Los_Angeles",
     "aliases": [
       "Safeco Field"
     ]
@@ -784,7 +840,8 @@
         "league": "MLB",
         "name": "St. Louis Cardinals"
       }
-    ]
+    ],
+    "tz": "America/Chicago"
   },
   {
     "name": "Tropicana Field",
@@ -796,7 +853,8 @@
         "league": "MLB",
         "name": "Tampa Bay Rays"
       }
-    ]
+    ],
+    "tz": "America/New_York"
   },
   {
     "name": "George M. Steinbrenner Field",
@@ -808,7 +866,8 @@
         "league": "MLB",
         "name": "Tampa Bay Rays"
       }
-    ]
+    ],
+    "tz": "America/New_York"
   },
   {
     "name": "Globe Life Field",
@@ -820,7 +879,8 @@
         "league": "MLB",
         "name": "Texas Rangers"
       }
-    ]
+    ],
+    "tz": "America/Chicago"
   },
   {
     "name": "Rogers Centre",
@@ -832,7 +892,8 @@
         "league": "MLB",
         "name": "Toronto Blue Jays"
       }
-    ]
+    ],
+    "tz": "America/Toronto"
   },
   {
     "name": "Nationals Park",
@@ -844,7 +905,8 @@
         "league": "MLB",
         "name": "Washington Nationals"
       }
-    ]
+    ],
+    "tz": "America/New_York"
   },
   {
     "name": "State Farm Arena",
@@ -857,6 +919,7 @@
         "name": "Atlanta Hawks"
       }
     ],
+    "tz": "America/New_York",
     "aliases": [
       "Philips Arena"
     ]
@@ -875,7 +938,8 @@
         "league": "NHL",
         "name": "Boston Bruins"
       }
-    ]
+    ],
+    "tz": "America/New_York"
   },
   {
     "name": "Barclays Center",
@@ -887,7 +951,8 @@
         "league": "NBA",
         "name": "Brooklyn Nets"
       }
-    ]
+    ],
+    "tz": "America/New_York"
   },
   {
     "name": "Spectrum Center",
@@ -900,6 +965,7 @@
         "name": "Charlotte Hornets"
       }
     ],
+    "tz": "America/New_York",
     "aliases": [
       "Time Warner Cable Arena"
     ]
@@ -918,7 +984,8 @@
         "league": "NHL",
         "name": "Chicago Blackhawks"
       }
-    ]
+    ],
+    "tz": "America/Chicago"
   },
   {
     "name": "Rocket Arena",
@@ -931,6 +998,7 @@
         "name": "Cleveland Cavaliers"
       }
     ],
+    "tz": "America/New_York",
     "aliases": [
       "Rocket Mortgage FieldHouse",
       "Quicken Loans Arena"
@@ -950,7 +1018,8 @@
         "league": "NHL",
         "name": "Dallas Stars"
       }
-    ]
+    ],
+    "tz": "America/Chicago"
   },
   {
     "name": "Ball Arena",
@@ -967,6 +1036,7 @@
         "name": "Colorado Avalanche"
       }
     ],
+    "tz": "America/Denver",
     "aliases": [
       "Pepsi Center"
     ]
@@ -985,7 +1055,8 @@
         "league": "NHL",
         "name": "Detroit Red Wings"
       }
-    ]
+    ],
+    "tz": "America/New_York"
   },
   {
     "name": "Chase Center",
@@ -997,7 +1068,8 @@
         "league": "NBA",
         "name": "Golden State Warriors"
       }
-    ]
+    ],
+    "tz": "America/Los_Angeles"
   },
   {
     "name": "Toyota Center",
@@ -1009,7 +1081,8 @@
         "league": "NBA",
         "name": "Houston Rockets"
       }
-    ]
+    ],
+    "tz": "America/Chicago"
   },
   {
     "name": "Gainbridge Fieldhouse",
@@ -1022,6 +1095,7 @@
         "name": "Indiana Pacers"
       }
     ],
+    "tz": "America/Indiana/Indianapolis",
     "aliases": [
       "Bankers Life Fieldhouse"
     ]
@@ -1036,7 +1110,8 @@
         "league": "NBA",
         "name": "Los Angeles Clippers"
       }
-    ]
+    ],
+    "tz": "America/Los_Angeles"
   },
   {
     "name": "Crypto.com Arena",
@@ -1057,6 +1132,7 @@
         "name": "Los Angeles Kings"
       }
     ],
+    "tz": "America/Los_Angeles",
     "aliases": [
       "Staples Center"
     ]
@@ -1071,7 +1147,8 @@
         "league": "NBA",
         "name": "Memphis Grizzlies"
       }
-    ]
+    ],
+    "tz": "America/Chicago"
   },
   {
     "name": "Kaseya Center",
@@ -1084,6 +1161,7 @@
         "name": "Miami Heat"
       }
     ],
+    "tz": "America/New_York",
     "aliases": [
       "FTX Arena",
       "American Airlines Arena"
@@ -1099,7 +1177,8 @@
         "league": "NBA",
         "name": "Milwaukee Bucks"
       }
-    ]
+    ],
+    "tz": "America/Chicago"
   },
   {
     "name": "Target Center",
@@ -1111,7 +1190,8 @@
         "league": "NBA",
         "name": "Minnesota Timberwolves"
       }
-    ]
+    ],
+    "tz": "America/Chicago"
   },
   {
     "name": "Smoothie King Center",
@@ -1123,7 +1203,8 @@
         "league": "NBA",
         "name": "New Orleans Pelicans"
       }
-    ]
+    ],
+    "tz": "America/Chicago"
   },
   {
     "name": "Madison Square Garden",
@@ -1139,7 +1220,8 @@
         "league": "NHL",
         "name": "New York Rangers"
       }
-    ]
+    ],
+    "tz": "America/New_York"
   },
   {
     "name": "Paycom Center",
@@ -1152,6 +1234,7 @@
         "name": "Oklahoma City Thunder"
       }
     ],
+    "tz": "America/Chicago",
     "aliases": [
       "Chesapeake Energy Arena"
     ]
@@ -1167,6 +1250,7 @@
         "name": "Orlando Magic"
       }
     ],
+    "tz": "America/New_York",
     "aliases": [
       "Amway Center"
     ]
@@ -1186,6 +1270,7 @@
         "name": "Philadelphia Flyers"
       }
     ],
+    "tz": "America/New_York",
     "aliases": [
       "Xfinity Mobile Arena"
     ]
@@ -1201,6 +1286,7 @@
         "name": "Phoenix Suns"
       }
     ],
+    "tz": "America/Phoenix",
     "aliases": [
       "Talking Stick Resort Arena",
       "Mortgage Matchup Center"
@@ -1216,7 +1302,8 @@
         "league": "NBA",
         "name": "Portland Trail Blazers"
       }
-    ]
+    ],
+    "tz": "America/Los_Angeles"
   },
   {
     "name": "Golden 1 Center",
@@ -1228,7 +1315,8 @@
         "league": "NBA",
         "name": "Sacramento Kings"
       }
-    ]
+    ],
+    "tz": "America/Los_Angeles"
   },
   {
     "name": "Frost Bank Center",
@@ -1241,6 +1329,7 @@
         "name": "San Antonio Spurs"
       }
     ],
+    "tz": "America/Chicago",
     "aliases": [
       "AT&T Center"
     ]
@@ -1260,6 +1349,7 @@
         "name": "Toronto Maple Leafs"
       }
     ],
+    "tz": "America/Toronto",
     "aliases": [
       "Air Canada Centre"
     ]
@@ -1283,6 +1373,7 @@
         "name": "Utah Mammoth"
       }
     ],
+    "tz": "America/Denver",
     "aliases": [
       "Vivint Arena",
       "Vivint Smart Home Arena"
@@ -1303,6 +1394,7 @@
         "name": "Washington Capitals"
       }
     ],
+    "tz": "America/New_York",
     "aliases": [
       "Verizon Center"
     ]
@@ -1317,7 +1409,8 @@
         "league": "NHL",
         "name": "Anaheim Ducks"
       }
-    ]
+    ],
+    "tz": "America/Los_Angeles"
   },
   {
     "name": "KeyBank Center",
@@ -1329,7 +1422,8 @@
         "league": "NHL",
         "name": "Buffalo Sabres"
       }
-    ]
+    ],
+    "tz": "America/New_York"
   },
   {
     "name": "Scotiabank Saddledome",
@@ -1341,7 +1435,8 @@
         "league": "NHL",
         "name": "Calgary Flames"
       }
-    ]
+    ],
+    "tz": "America/Edmonton"
   },
   {
     "name": "Lenovo Center",
@@ -1354,6 +1449,7 @@
         "name": "Carolina Hurricanes"
       }
     ],
+    "tz": "America/New_York",
     "aliases": [
       "PNC Arena"
     ]
@@ -1368,7 +1464,8 @@
         "league": "NHL",
         "name": "Columbus Blue Jackets"
       }
-    ]
+    ],
+    "tz": "America/New_York"
   },
   {
     "name": "Rogers Place",
@@ -1380,7 +1477,8 @@
         "league": "NHL",
         "name": "Edmonton Oilers"
       }
-    ]
+    ],
+    "tz": "America/Edmonton"
   },
   {
     "name": "Amerant Bank Arena",
@@ -1393,6 +1491,7 @@
         "name": "Florida Panthers"
       }
     ],
+    "tz": "America/New_York",
     "aliases": [
       "FLA Live Arena",
       "BB&T Center"
@@ -1409,6 +1508,7 @@
         "name": "Minnesota Wild"
       }
     ],
+    "tz": "America/Chicago",
     "aliases": [
       "Grand Casino Arena"
     ]
@@ -1423,7 +1523,8 @@
         "league": "NHL",
         "name": "Montreal Canadiens"
       }
-    ]
+    ],
+    "tz": "America/Toronto"
   },
   {
     "name": "Bridgestone Arena",
@@ -1435,7 +1536,8 @@
         "league": "NHL",
         "name": "Nashville Predators"
       }
-    ]
+    ],
+    "tz": "America/Chicago"
   },
   {
     "name": "Prudential Center",
@@ -1447,7 +1549,8 @@
         "league": "NHL",
         "name": "New Jersey Devils"
       }
-    ]
+    ],
+    "tz": "America/New_York"
   },
   {
     "name": "UBS Arena",
@@ -1459,7 +1562,8 @@
         "league": "NHL",
         "name": "New York Islanders"
       }
-    ]
+    ],
+    "tz": "America/New_York"
   },
   {
     "name": "Canadian Tire Centre",
@@ -1471,7 +1575,8 @@
         "league": "NHL",
         "name": "Ottawa Senators"
       }
-    ]
+    ],
+    "tz": "America/Toronto"
   },
   {
     "name": "PPG Paints Arena",
@@ -1483,7 +1588,8 @@
         "league": "NHL",
         "name": "Pittsburgh Penguins"
       }
-    ]
+    ],
+    "tz": "America/New_York"
   },
   {
     "name": "SAP Center",
@@ -1495,7 +1601,8 @@
         "league": "NHL",
         "name": "San Jose Sharks"
       }
-    ]
+    ],
+    "tz": "America/Los_Angeles"
   },
   {
     "name": "Climate Pledge Arena",
@@ -1508,6 +1615,7 @@
         "name": "Seattle Kraken"
       }
     ],
+    "tz": "America/Los_Angeles",
     "aliases": [
       "KeyArena"
     ]
@@ -1522,7 +1630,8 @@
         "league": "NHL",
         "name": "St. Louis Blues"
       }
-    ]
+    ],
+    "tz": "America/Chicago"
   },
   {
     "name": "Benchmark International Arena",
@@ -1535,6 +1644,7 @@
         "name": "Tampa Bay Lightning"
       }
     ],
+    "tz": "America/New_York",
     "aliases": [
       "Amalie Arena"
     ]
@@ -1549,7 +1659,8 @@
         "league": "NHL",
         "name": "Vancouver Canucks"
       }
-    ]
+    ],
+    "tz": "America/Vancouver"
   },
   {
     "name": "T-Mobile Arena",
@@ -1561,7 +1672,8 @@
         "league": "NHL",
         "name": "Vegas Golden Knights"
       }
-    ]
+    ],
+    "tz": "America/Los_Angeles"
   },
   {
     "name": "Canada Life Centre",
@@ -1574,6 +1686,7 @@
         "name": "Winnipeg Jets"
       }
     ],
+    "tz": "America/Winnipeg",
     "aliases": [
       "Bell MTS Place",
       "MTS Centre"
@@ -1589,7 +1702,8 @@
         "league": "MLS",
         "name": "Austin FC"
       }
-    ]
+    ],
+    "tz": "America/Chicago"
   },
   {
     "name": "TQL Stadium",
@@ -1601,7 +1715,8 @@
         "league": "MLS",
         "name": "FC Cincinnati"
       }
-    ]
+    ],
+    "tz": "America/New_York"
   },
   {
     "name": "Dick's Sporting Goods Park",
@@ -1613,7 +1728,8 @@
         "league": "MLS",
         "name": "Colorado Rapids"
       }
-    ]
+    ],
+    "tz": "America/Denver"
   },
   {
     "name": "Lower.com Field",
@@ -1626,6 +1742,7 @@
         "name": "Columbus Crew"
       }
     ],
+    "tz": "America/New_York",
     "aliases": [
       "ScottsMiracle-Gro Field"
     ]
@@ -1640,7 +1757,8 @@
         "league": "MLS",
         "name": "DC United"
       }
-    ]
+    ],
+    "tz": "America/New_York"
   },
   {
     "name": "Toyota Stadium",
@@ -1652,7 +1770,8 @@
         "league": "MLS",
         "name": "FC Dallas"
       }
-    ]
+    ],
+    "tz": "America/Chicago"
   },
   {
     "name": "Shell Energy Stadium",
@@ -1665,6 +1784,7 @@
         "name": "Houston Dynamo"
       }
     ],
+    "tz": "America/Chicago",
     "aliases": [
       "BBVA Stadium"
     ]
@@ -1679,7 +1799,8 @@
         "league": "MLS",
         "name": "Inter Miami"
       }
-    ]
+    ],
+    "tz": "America/New_York"
   },
   {
     "name": "Dignity Health Sports Park",
@@ -1692,6 +1813,7 @@
         "name": "LA Galaxy"
       }
     ],
+    "tz": "America/Los_Angeles",
     "aliases": [
       "StubHub Center"
     ]
@@ -1707,6 +1829,7 @@
         "name": "Los Angeles FC"
       }
     ],
+    "tz": "America/Los_Angeles",
     "aliases": [
       "Banc of California Stadium"
     ]
@@ -1721,7 +1844,8 @@
         "league": "MLS",
         "name": "Minnesota United"
       }
-    ]
+    ],
+    "tz": "America/Chicago"
   },
   {
     "name": "Stade Saputo",
@@ -1733,7 +1857,8 @@
         "league": "MLS",
         "name": "CF Montreal"
       }
-    ]
+    ],
+    "tz": "America/Toronto"
   },
   {
     "name": "Geodis Park",
@@ -1745,7 +1870,8 @@
         "league": "MLS",
         "name": "Nashville SC"
       }
-    ]
+    ],
+    "tz": "America/Chicago"
   },
   {
     "name": "Sports Illustrated Stadium",
@@ -1758,6 +1884,7 @@
         "name": "New York Red Bulls"
       }
     ],
+    "tz": "America/New_York",
     "aliases": [
       "Red Bull Arena"
     ]
@@ -1773,6 +1900,7 @@
         "name": "Orlando City"
       }
     ],
+    "tz": "America/New_York",
     "aliases": [
       "Exploria Stadium",
       "Orlando City Stadium"
@@ -1788,7 +1916,8 @@
         "league": "MLS",
         "name": "Philadelphia Union"
       }
-    ]
+    ],
+    "tz": "America/New_York"
   },
   {
     "name": "Providence Park",
@@ -1800,7 +1929,8 @@
         "league": "MLS",
         "name": "Portland Timbers"
       }
-    ]
+    ],
+    "tz": "America/Los_Angeles"
   },
   {
     "name": "America First Field",
@@ -1813,6 +1943,7 @@
         "name": "Real Salt Lake"
       }
     ],
+    "tz": "America/Denver",
     "aliases": [
       "Rio Tinto Stadium"
     ]
@@ -1828,6 +1959,7 @@
         "name": "San Jose Earthquakes"
       }
     ],
+    "tz": "America/Los_Angeles",
     "aliases": [
       "Earthquakes Stadium"
     ]
@@ -1842,7 +1974,8 @@
         "league": "MLS",
         "name": "Sporting Kansas City"
       }
-    ]
+    ],
+    "tz": "America/Chicago"
   },
   {
     "name": "Energizer Park",
@@ -1855,6 +1988,7 @@
         "name": "St. Louis City"
       }
     ],
+    "tz": "America/Chicago",
     "aliases": [
       "CityPark"
     ]
@@ -1869,7 +2003,8 @@
         "league": "MLS",
         "name": "Toronto FC"
       }
-    ]
+    ],
+    "tz": "America/Toronto"
   },
   {
     "name": "BC Place",
@@ -1881,7 +2016,8 @@
         "league": "MLS",
         "name": "Vancouver Whitecaps"
       }
-    ]
+    ],
+    "tz": "America/Vancouver"
   },
   {
     "name": "Snapdragon Stadium",
@@ -1893,28 +2029,32 @@
         "league": "MLS",
         "name": "San Diego FC"
       }
-    ]
+    ],
+    "tz": "America/Los_Angeles"
   },
   {
     "name": "Red Rocks Amphitheatre",
     "city": "Morrison, Colorado",
     "lat": 39.66539,
     "lng": -105.20572,
-    "teams": []
+    "teams": [],
+    "tz": "America/Denver"
   },
   {
     "name": "Hollywood Bowl",
     "city": "Los Angeles, California",
     "lat": 34.11218,
     "lng": -118.33928,
-    "teams": []
+    "teams": [],
+    "tz": "America/Los_Angeles"
   },
   {
     "name": "Greek Theatre",
     "city": "Los Angeles, California",
     "lat": 34.11949,
     "lng": -118.29643,
-    "teams": []
+    "teams": [],
+    "tz": "America/Los_Angeles"
   },
   {
     "name": "Kia Forum",
@@ -1922,6 +2062,7 @@
     "lat": 33.95822,
     "lng": -118.34197,
     "teams": [],
+    "tz": "America/Los_Angeles",
     "aliases": [
       "The Forum",
       "Great Western Forum"
@@ -1932,21 +2073,24 @@
     "city": "Los Angeles, California",
     "lat": 34.09849,
     "lng": -118.32429,
-    "teams": []
+    "teams": [],
+    "tz": "America/Los_Angeles"
   },
   {
     "name": "The Wiltern",
     "city": "Los Angeles, California",
     "lat": 34.0615,
     "lng": -118.30891,
-    "teams": []
+    "teams": [],
+    "tz": "America/Los_Angeles"
   },
   {
     "name": "Shrine Auditorium",
     "city": "Los Angeles, California",
     "lat": 34.02344,
     "lng": -118.2814,
-    "teams": []
+    "teams": [],
+    "tz": "America/Los_Angeles"
   },
   {
     "name": "Empire Polo Club",
@@ -1954,6 +2098,7 @@
     "lat": 33.67598,
     "lng": -116.23723,
     "teams": [],
+    "tz": "America/Los_Angeles",
     "aliases": [
       "Coachella"
     ],
@@ -1964,35 +2109,40 @@
     "city": "Santa Barbara, California",
     "lat": 34.43512,
     "lng": -119.69341,
-    "teams": []
+    "teams": [],
+    "tz": "America/Los_Angeles"
   },
   {
     "name": "The Fillmore",
     "city": "San Francisco, California",
     "lat": 37.78408,
     "lng": -122.43317,
-    "teams": []
+    "teams": [],
+    "tz": "America/Los_Angeles"
   },
   {
     "name": "Bill Graham Civic Auditorium",
     "city": "San Francisco, California",
     "lat": 37.77805,
     "lng": -122.41731,
-    "teams": []
+    "teams": [],
+    "tz": "America/Los_Angeles"
   },
   {
     "name": "Hearst Greek Theatre",
     "city": "Berkeley, California",
     "lat": 37.87367,
     "lng": -122.25424,
-    "teams": []
+    "teams": [],
+    "tz": "America/Los_Angeles"
   },
   {
     "name": "Shoreline Amphitheatre",
     "city": "Mountain View, California",
     "lat": 37.42686,
     "lng": -122.08061,
-    "teams": []
+    "teams": [],
+    "tz": "America/Los_Angeles"
   },
   {
     "name": "Gorge Amphitheatre",
@@ -2000,6 +2150,7 @@
     "lat": 47.1013,
     "lng": -119.9958,
     "teams": [],
+    "tz": "America/Los_Angeles",
     "radiusM": 1000
   },
   {
@@ -2007,7 +2158,8 @@
     "city": "Seattle, Washington",
     "lat": 47.61324,
     "lng": -122.33136,
-    "teams": []
+    "teams": [],
+    "tz": "America/Los_Angeles"
   },
   {
     "name": "Sphere",
@@ -2015,6 +2167,7 @@
     "lat": 36.12121,
     "lng": -115.16207,
     "teams": [],
+    "tz": "America/Los_Angeles",
     "aliases": [
       "MSG Sphere"
     ]
@@ -2025,6 +2178,7 @@
     "lat": 36.10413,
     "lng": -115.17498,
     "teams": [],
+    "tz": "America/Los_Angeles",
     "aliases": [
       "Park Theater"
     ]
@@ -2034,14 +2188,16 @@
     "city": "Austin, Texas",
     "lat": 30.28094,
     "lng": -97.73065,
-    "teams": []
+    "teams": [],
+    "tz": "America/Chicago"
   },
   {
     "name": "ACL Live at The Moody Theater",
     "city": "Austin, Texas",
     "lat": 30.26548,
     "lng": -97.74719,
-    "teams": []
+    "teams": [],
+    "tz": "America/Chicago"
   },
   {
     "name": "Zilker Park",
@@ -2049,6 +2205,7 @@
     "lat": 30.26941,
     "lng": -97.77358,
     "teams": [],
+    "tz": "America/Chicago",
     "radiusM": 900
   },
   {
@@ -2056,42 +2213,48 @@
     "city": "Nashville, Tennessee",
     "lat": 36.16125,
     "lng": -86.7785,
-    "teams": []
+    "teams": [],
+    "tz": "America/Chicago"
   },
   {
     "name": "Grand Ole Opry House",
     "city": "Nashville, Tennessee",
     "lat": 36.20696,
     "lng": -86.69181,
-    "teams": []
+    "teams": [],
+    "tz": "America/Chicago"
   },
   {
     "name": "Fox Theatre",
     "city": "Atlanta, Georgia",
     "lat": 33.77264,
     "lng": -84.38556,
-    "teams": []
+    "teams": [],
+    "tz": "America/New_York"
   },
   {
     "name": "Chicago Theatre",
     "city": "Chicago, Illinois",
     "lat": 41.8855,
     "lng": -87.62719,
-    "teams": []
+    "teams": [],
+    "tz": "America/Chicago"
   },
   {
     "name": "Aragon Ballroom",
     "city": "Chicago, Illinois",
     "lat": 41.96943,
     "lng": -87.65803,
-    "teams": []
+    "teams": [],
+    "tz": "America/Chicago"
   },
   {
     "name": "The Salt Shed",
     "city": "Chicago, Illinois",
     "lat": 41.90674,
     "lng": -87.65921,
-    "teams": []
+    "teams": [],
+    "tz": "America/Chicago"
   },
   {
     "name": "Grant Park",
@@ -2099,6 +2262,7 @@
     "lat": 41.88273,
     "lng": -87.61873,
     "teams": [],
+    "tz": "America/Chicago",
     "radiusM": 900
   },
   {
@@ -2106,42 +2270,48 @@
     "city": "New York, New York",
     "lat": 40.75981,
     "lng": -73.97928,
-    "teams": []
+    "teams": [],
+    "tz": "America/New_York"
   },
   {
     "name": "Beacon Theatre",
     "city": "New York, New York",
     "lat": 40.78049,
     "lng": -73.98113,
-    "teams": []
+    "teams": [],
+    "tz": "America/New_York"
   },
   {
     "name": "Terminal 5",
     "city": "New York, New York",
     "lat": 40.76975,
     "lng": -73.99274,
-    "teams": []
+    "teams": [],
+    "tz": "America/New_York"
   },
   {
     "name": "Brooklyn Paramount",
     "city": "Brooklyn, New York",
     "lat": 40.69021,
     "lng": -73.98116,
-    "teams": []
+    "teams": [],
+    "tz": "America/New_York"
   },
   {
     "name": "Kings Theatre",
     "city": "Brooklyn, New York",
     "lat": 40.64601,
     "lng": -73.95736,
-    "teams": []
+    "teams": [],
+    "tz": "America/New_York"
   },
   {
     "name": "Forest Hills Stadium",
     "city": "Queens, New York",
     "lat": 40.7197,
     "lng": -73.85018,
-    "teams": []
+    "teams": [],
+    "tz": "America/New_York"
   },
   {
     "name": "Northwell at Jones Beach Theater",
@@ -2149,6 +2319,7 @@
     "lat": 40.60121,
     "lng": -73.50271,
     "teams": [],
+    "tz": "America/New_York",
     "aliases": [
       "Jones Beach Theater",
       "Nikon at Jones Beach Theater"
@@ -2159,14 +2330,16 @@
     "city": "Saratoga Springs, New York",
     "lat": 43.05426,
     "lng": -73.80633,
-    "teams": []
+    "teams": [],
+    "tz": "America/New_York"
   },
   {
     "name": "MGM Music Hall at Fenway",
     "city": "Boston, Massachusetts",
     "lat": 42.3463,
     "lng": -71.0952,
-    "teams": []
+    "teams": [],
+    "tz": "America/New_York"
   },
   {
     "name": "Xfinity Center",
@@ -2174,6 +2347,7 @@
     "lat": 41.99244,
     "lng": -71.21961,
     "teams": [],
+    "tz": "America/New_York",
     "aliases": [
       "Comcast Center",
       "Great Woods"
@@ -2184,21 +2358,24 @@
     "city": "Washington, D.C.",
     "lat": 38.88007,
     "lng": -77.0259,
-    "teams": []
+    "teams": [],
+    "tz": "America/New_York"
   },
   {
     "name": "9:30 Club",
     "city": "Washington, D.C.",
     "lat": 38.918,
     "lng": -77.02365,
-    "teams": []
+    "teams": [],
+    "tz": "America/New_York"
   },
   {
     "name": "Merriweather Post Pavilion",
     "city": "Columbia, Maryland",
     "lat": 39.20884,
     "lng": -76.86251,
-    "teams": []
+    "teams": [],
+    "tz": "America/New_York"
   },
   {
     "name": "The Mann",
@@ -2206,6 +2383,7 @@
     "lat": 39.98326,
     "lng": -75.22296,
     "teams": [],
+    "tz": "America/New_York",
     "aliases": [
       "Mann Center for the Performing Arts",
       "Mann Music Center"
