@@ -81,6 +81,9 @@ export const config = {
       accessKeyId: process.env.S3_ACCESS_KEY_ID || '',
       secretAccessKey: process.env.S3_SECRET_ACCESS_KEY || '',
       publicBaseUrl: process.env.S3_PUBLIC_BASE_URL || '', // public bucket/CDN base URL
+      // Virtual-hosted addresses (bucket.endpoint) by default, as Railway buckets,
+      // AWS S3 and Cloudflare R2 expect. Set to 'true' for endpoints that need path style.
+      forcePathStyle: process.env.S3_FORCE_PATH_STYLE === 'true',
     },
   },
 };
