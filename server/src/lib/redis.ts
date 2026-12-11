@@ -9,9 +9,31 @@ export const redis = new Redis(config.redis.url, {
   family: 0,
 });
 
+// Name the host and port (never the password) so a wrong REDIS_URL is easy to
+// spot, and log a repeating error at most once a minute instead of every retry.
+function describeTarget(url: string): string {
+  try {
+    const u = new URL(url);
+    return `${u.hostname || '(no host)'}:${u.port || '6379'}`;
+  } catch {
+    return '(REDIS_URL could not be parsed)';
+  }
+}
+const redisTarget = describeTarget(config.redis.url);
+let lastErrorMessage = '';
+let lastErrorAt = 0;
+
 redis.on('error', (err) => {
-  console.warn('Redis connection error:', err.message);
+  const now = Date.now();
+  if (err.message === lastErrorMessage && now - lastErrorAt < 60_000) return;
+  lastErrorMessage = err.message;
+  lastErrorAt = now;
+  console.warn(`Redis connection error (${redisTarget}):`, err.message);
 });
+
+export function redisReady(): boolean {
+  return redis.status === 'ready';
+}
 
 export async function connectRedis() {
   await redis.connect();
@@ -42,13 +64,43 @@ export async function getCachedEvent(eventId: string) {
 }
 
 // Single-use OAuth exchange codes — avoids putting tokens in the redirect URL.
+// When Redis isn't reachable, codes are kept in this process's memory instead,
+// so Google sign-in keeps working. That is safe with a single server instance;
+// with several instances, Redis must be reachable.
+const memoryCodes = new Map<string, { userId: string; expiresAt: number }>();
+
+function pruneMemoryCodes(now = Date.now()) {
+  for (const [code, entry] of memoryCodes) {
+    if (entry.expiresAt <= now) memoryCodes.delete(code);
+  }
+}
+
 export async function storeOAuthCode(code: string, userId: string, ttlSec = 60) {
-  await redis.setex(`oauth_code:${code}`, ttlSec, userId);
+  if (redisReady()) {
+    try {
+      await redis.setex(`oauth_code:${code}`, ttlSec, userId);
+      return;
+    } catch {
+      // Fall through to the in-memory store.
+    }
+  }
+  pruneMemoryCodes();
+  memoryCodes.set(code, { userId, expiresAt: Date.now() + ttlSec * 1000 });
 }
 
 export async function consumeOAuthCode(code: string): Promise<string | null> {
+  const local = memoryCodes.get(code);
+  if (local) {
+    memoryCodes.delete(code);
+    return local.expiresAt > Date.now() ? local.userId : null;
+  }
+  if (!redisReady()) return null;
   // GETDEL is atomic, so a code can only be redeemed once.
-  return redis.getdel(`oauth_code:${code}`);
+  try {
+    return await redis.getdel(`oauth_code:${code}`);
+  } catch {
+    return null;
+  }
 }
 
 export async function incrementCorroborationCount(eventId: string) {

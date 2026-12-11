@@ -30,6 +30,11 @@ import { config } from './config';
 export function createApp() {
   const app = express();
 
+  // Railway (and most hosts) put one proxy in front of the app. Trusting that
+  // one hop makes req.ip the real client address, which the rate limiters key
+  // on, and stops express-rate-limit's ERR_ERL_UNEXPECTED_X_FORWARDED_FOR error.
+  app.set('trust proxy', 1);
+
   app.use(helmet());
   app.use(
     cors({
