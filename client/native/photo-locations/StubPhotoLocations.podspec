@@ -11,8 +11,8 @@ Pod::Spec.new do |s|
   s.author = 'Stub'
   s.source = { :git => 'https://github.com/anthonygelder/stub.git', :tag => s.version.to_s }
   s.source_files = 'ios/Sources/**/*.swift'
-  s.ios.deployment_target = '14.0'
-  s.frameworks = 'Photos', 'CoreLocation'
+  s.ios.deployment_target = '15.0'
+  s.frameworks = 'Photos', 'PhotosUI', 'CoreLocation'
   s.dependency 'Capacitor'
   s.swift_version = '5.9'
 end
