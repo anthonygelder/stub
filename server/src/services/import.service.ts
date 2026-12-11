@@ -5,6 +5,7 @@ export interface RawImportItem {
   [key: string]: any;
   type: string;
   title: string;
+  subtitle?: string;
   venueName?: string;
   venueCity?: string;
   venueCountry?: string;
@@ -25,6 +26,7 @@ export async function importEvents(userId: string, source: string, items: RawImp
       const dedupResult = await findOrCreateEvent({
         type: item.type,
         title: item.title,
+        subtitle: item.subtitle,
         venueName: item.venueName,
         venueCity: item.venueCity,
         venueCountry: item.venueCountry,

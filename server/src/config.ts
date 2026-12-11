@@ -52,6 +52,26 @@ export const config = {
       callbackUrl: `${clientUrl}/api/auth/apple/callback`,
     },
   },
+  sportsDb: {
+    // TheSportsDB v1. The public test key '123' caps results (3 games per day per
+    // query), so photo scans miss most games; set a premium key in production.
+    apiKey: process.env.THESPORTSDB_API_KEY || '123',
+    baseUrl: process.env.THESPORTSDB_BASE_URL || 'https://www.thesportsdb.com/api/v1/json',
+  },
+  photoScan: {
+    // Each scan request looks up at most this many venue visits (venue + day),
+    // most recent first, so one big photo library can't run for minutes or
+    // burn the sports/setlist API quotas.
+    maxVisits: Number(process.env.PHOTO_SCAN_MAX_VISITS) || 30,
+    // Scan requests allowed per user per hour.
+    hourlyLimit: Number(process.env.PHOTO_SCAN_HOURLY_LIMIT) || 10,
+  },
+  setlistFm: {
+    // Concert history for photo scans. Free key: https://www.setlist.fm/settings/api
+    // Without one, photo scans only find sports games.
+    apiKey: process.env.SETLISTFM_API_KEY || '',
+    baseUrl: process.env.SETLISTFM_BASE_URL || 'https://api.setlist.fm/rest/1.0',
+  },
   storage: {
     driver: process.env.STORAGE_DRIVER || 'local', // 'local' | 's3'
     s3: {
