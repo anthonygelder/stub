@@ -1,16 +1,19 @@
 import { useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { api } from '../api/client';
+import { isNativeApp } from '../lib/platform';
+import { PhotoLocations, type PhotoAccess } from '../lib/nativePhotos';
 import {
-  readPhotoPoints, pointsNearVenues, matchToImportItem, visitToImportItem,
+  readPhotoPoints, pointsNearVenues, libraryPointsAtVenues, matchToImportItem, visitToImportItem,
   type Detection, type ScanResponse, type PhotoPoint, type VenueArea,
 } from '../lib/photoScan';
 
 type Phase =
   | { kind: 'idle' }
   | { kind: 'reading'; done: number; total: number }
+  | { kind: 'library' }
   | { kind: 'scanning' }
-  | { kind: 'results'; read: number; withLocation: number; scan: ScanResponse }
+  | { kind: 'results'; read: number; withLocation: number; scan: ScanResponse; access?: PhotoAccess }
   | { kind: 'importing' };
 
 const SCAN_CHUNK = 5000; // server limit per request
@@ -40,6 +43,39 @@ function formatDate(iso: string) {
   return new Date(`${iso}T12:00:00`).toLocaleDateString('en-US', { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' });
 }
 
+async function getVenueAreas(): Promise<VenueArea[]> {
+  const { data } = await api.get<{ venues: VenueArea[] }>('/import/photos/venues');
+  return data.venues;
+}
+
+/** Points are already filtered to venues on the device; ask the server what was on. */
+async function scanPoints(points: PhotoPoint[]): Promise<ScanResponse> {
+  let scan: ScanResponse = {
+    detections: [],
+    stats: { photos: points.length, atVenues: 0, games: 0, concerts: 0, concertsEnabled: true, skippedVisits: 0 },
+  };
+  for (let i = 0; i < points.length; i += SCAN_CHUNK) {
+    const { data } = await api.post<ScanResponse>('/import/photos/scan', { points: points.slice(i, i + SCAN_CHUNK) });
+    scan = {
+      detections: [...scan.detections, ...data.detections],
+      stats: {
+        photos: scan.stats.photos,
+        atVenues: scan.stats.atVenues + data.stats.atVenues,
+        games: scan.stats.games + data.stats.games,
+        concerts: scan.stats.concerts + data.stats.concerts,
+        concertsEnabled: data.stats.concertsEnabled,
+        skippedVisits: (scan.stats.skippedVisits ?? 0) + (data.stats.skippedVisits ?? 0),
+      },
+    };
+  }
+  scan.detections.sort((a, b) => b.date.localeCompare(a.date));
+  return scan;
+}
+
+const scanError = (err: any) => (err?.response?.status === 429
+  ? "You've scanned a lot of photos in the last hour. Please try again later."
+  : 'Something went wrong scanning your photos. Please try again.');
+
 export function PhotoScanCard() {
   const [phase, setPhase] = useState<Phase>({ kind: 'idle' });
   const [selected, setSelected] = useState<Set<string>>(new Set());
@@ -53,6 +89,20 @@ export function PhotoScanCard() {
     return next;
   });
 
+  const showResults = async (atVenues: PhotoPoint[], read: number, withLocation: number, access?: PhotoAccess) => {
+    let scan: ScanResponse = {
+      detections: [],
+      stats: { photos: 0, atVenues: 0, games: 0, concerts: 0, concertsEnabled: true, skippedVisits: 0 },
+    };
+    if (atVenues.length) {
+      setPhase({ kind: 'scanning' });
+      scan = await scanPoints(atVenues);
+    }
+    setSelected(defaultSelection(scan.detections));
+    setPhase({ kind: 'results', read, withLocation, scan, access });
+  };
+
+  // Web: the user picks photos; EXIF is read in the browser.
   const handleFiles = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = Array.from(e.target.files ?? []);
     e.target.value = '';
@@ -60,49 +110,45 @@ export function PhotoScanCard() {
     setError('');
     try {
       setPhase({ kind: 'reading', done: 0, total: files.length });
-      const { points: allPoints, read, withLocation } = await readPhotoPoints(files, (done, total) =>
+      const { points, read, withLocation } = await readPhotoPoints(files, (done, total) =>
         setPhase({ kind: 'reading', done, total }));
-
       // Filter on the device: only photos taken near a known venue are sent,
       // and only their location and time, never the photos themselves.
-      let points: PhotoPoint[] = [];
-      if (allPoints.length) {
-        const { data: venueData } = await api.get<{ venues: VenueArea[] }>('/import/photos/venues');
-        points = pointsNearVenues(allPoints, venueData.venues);
-      }
-
-      let scan: ScanResponse = {
-        detections: [],
-        stats: { photos: allPoints.length, atVenues: 0, games: 0, concerts: 0, concertsEnabled: true, skippedVisits: 0 },
-      };
-      if (points.length) {
-        setPhase({ kind: 'scanning' });
-        for (let i = 0; i < points.length; i += SCAN_CHUNK) {
-          const chunk: PhotoPoint[] = points.slice(i, i + SCAN_CHUNK);
-          const { data } = await api.post<ScanResponse>('/import/photos/scan', { points: chunk });
-          scan = {
-            detections: [...scan.detections, ...data.detections],
-            stats: {
-              photos: scan.stats.photos,
-              atVenues: scan.stats.atVenues + data.stats.atVenues,
-              games: scan.stats.games + data.stats.games,
-              concerts: scan.stats.concerts + data.stats.concerts,
-              concertsEnabled: data.stats.concertsEnabled,
-              skippedVisits: (scan.stats.skippedVisits ?? 0) + (data.stats.skippedVisits ?? 0),
-            },
-          };
-        }
-        scan.detections.sort((a, b) => b.date.localeCompare(a.date));
-      }
-      setSelected(defaultSelection(scan.detections));
-      setPhase({ kind: 'results', read, withLocation, scan });
-    } catch (err: any) {
-      setError(err?.response?.status === 429
-        ? "You've scanned a lot of photos in the last hour. Please try again later."
-        : 'Something went wrong scanning your photos. Please try again.');
+      const atVenues = points.length ? pointsNearVenues(points, await getVenueAreas()) : [];
+      await showResults(atVenues, read, withLocation);
+    } catch (err) {
+      setError(scanError(err));
       setPhase({ kind: 'idle' });
     }
   };
+
+  // iPhone app: read locations straight from the photo library (no picker, no image data).
+  const handleLibrary = async () => {
+    setError('');
+    try {
+      setPhase({ kind: 'library' });
+      const { points, access, scanned } = await PhotoLocations.scanLibrary();
+      if (access === 'denied') {
+        setError('Stub doesn’t have access to your photos. Turn it on in Settings › Stub › Photos, then try again.');
+        setPhase({ kind: 'idle' });
+        return;
+      }
+      const atVenues = points.length ? libraryPointsAtVenues(points, await getVenueAreas()) : [];
+      await showResults(atVenues, scanned, points.length, access);
+    } catch (err) {
+      setError(scanError(err));
+      setPhase({ kind: 'idle' });
+    }
+  };
+
+  const chooseMorePhotos = async () => {
+    try {
+      await PhotoLocations.chooseMorePhotos();
+    } catch { /* user closed the picker */ }
+    await handleLibrary();
+  };
+
+  const startScan = () => (isNativeApp ? handleLibrary() : fileRef.current?.click());
 
   const handleImport = async (detections: Detection[]) => {
     const items: any[] = [];
@@ -127,16 +173,21 @@ export function PhotoScanCard() {
     <div className="card mb-6">
       <h2 className="font-semibold mb-1">Find events in your photos</h2>
       <p className="text-gray-400 text-sm mb-4">
-        Pick photos from games and concerts. We read each photo's location and time on your device,
-        so the photos themselves are never uploaded, and match them to stadiums, arenas and concert venues.
+        {isNativeApp
+          ? 'Stub looks for photos taken at stadiums, arenas and concert venues, then finds the game or show that was on. Only each photo’s location and time are read, and your photos never leave your phone.'
+          : 'Pick photos from games and concerts. We read each photo’s location and time on your device, so the photos themselves are never uploaded, and match them to stadiums, arenas and concert venues.'}
       </p>
 
       {error && <div className="bg-stub-red/10 border border-stub-red/30 text-stub-red rounded-lg p-3 text-sm mb-4">{error}</div>}
 
-      <input ref={fileRef} type="file" accept="image/*" multiple onChange={handleFiles} className="hidden" data-testid="photo-input" />
+      {!isNativeApp && (
+        <input ref={fileRef} type="file" accept="image/*" multiple onChange={handleFiles} className="hidden" data-testid="photo-input" />
+      )}
 
       {phase.kind === 'idle' && (
-        <button onClick={() => fileRef.current?.click()} className="btn-primary w-full">Choose Photos</button>
+        <button onClick={startScan} className="btn-primary w-full">
+          {isNativeApp ? 'Scan My Photo Library' : 'Choose Photos'}
+        </button>
       )}
 
       {phase.kind === 'reading' && (
@@ -148,6 +199,7 @@ export function PhotoScanCard() {
         </div>
       )}
 
+      {phase.kind === 'library' && <p className="text-sm text-gray-300">Looking through your photo library…</p>}
       {phase.kind === 'scanning' && <p className="text-sm text-gray-300">Looking up games and shows…</p>}
       {phase.kind === 'importing' && <p className="text-sm text-gray-300">Adding to your drafts…</p>}
 
@@ -157,44 +209,55 @@ export function PhotoScanCard() {
           selected={selected}
           onToggle={toggle}
           onImport={() => handleImport(phase.scan.detections)}
-          onRescan={() => fileRef.current?.click()}
+          onRescan={startScan}
+          onChooseMore={chooseMorePhotos}
         />
       )}
     </div>
   );
 }
 
-function ScanResults({ phase, selected, onToggle, onImport, onRescan }: {
+function ScanResults({ phase, selected, onToggle, onImport, onRescan, onChooseMore }: {
   phase: Extract<Phase, { kind: 'results' }>;
   selected: Set<string>;
   onToggle: (key: string) => void;
   onImport: () => void;
   onRescan: () => void;
+  onChooseMore: () => void;
 }) {
-  const { read, withLocation, scan } = phase;
+  const { read, withLocation, scan, access } = phase;
   const { detections, stats } = scan;
+  const fromLibrary = access !== undefined;
+  const skipped = stats.skippedVisits ?? 0;
 
-  let summary = `Read ${read} photo${read !== 1 ? 's' : ''}`;
-  if (withLocation < read) summary += ` · ${withLocation} had a location`;
+  let summary = `${fromLibrary ? 'Checked' : 'Read'} ${read} photo${read !== 1 ? 's' : ''}`;
+  if (withLocation < read) summary += ` · ${withLocation} ${fromLibrary ? 'with' : 'had'} a location`;
   summary += ` · ${detections.length} venue visit${detections.length !== 1 ? 's' : ''}`;
 
   return (
     <div>
       <p className="text-gray-400 text-sm mb-3">{summary}</p>
 
-      {withLocation === 0 && (
+      {access === 'limited' && (
         <p className="text-sm text-gray-300 mb-4">
-          None of these photos had location data. Some phones remove it when sharing photos with a website;
-          try exporting the originals, or check that location was on in your camera settings.
+          Stub can only see the photos you chose.{' '}
+          <button onClick={onChooseMore} className="text-stub-accent underline">Choose more photos</button>
+        </p>
+      )}
+      {withLocation === 0 && read > 0 && (
+        <p className="text-sm text-gray-300 mb-4">
+          {fromLibrary
+            ? 'None of these photos have a location saved. To save one with new photos, turn on Location Services for the Camera in Settings › Privacy & Security.'
+            : 'None of these photos had location data. Some phones remove it when sharing photos with a website; try exporting the originals, or check that location was on in your camera settings.'}
         </p>
       )}
       {withLocation > 0 && detections.length === 0 && (
         <p className="text-sm text-gray-300 mb-4">No photos were taken at a venue we know yet.</p>
       )}
-      {(stats.skippedVisits ?? 0) > 0 && (
+      {skipped > 0 && (
         <p className="text-xs text-gray-500 mb-3">
-          These are your most recent venue visits. {stats.skippedVisits} older visit{stats.skippedVisits !== 1 ? 's weren\'t' : ' wasn\'t'} checked;
-          pick just the older photos to scan {stats.skippedVisits !== 1 ? 'them' : 'it'}.
+          These are your most recent venue visits. {skipped} older visit{skipped !== 1 ? 's weren\'t' : ' wasn\'t'} checked
+          {fromLibrary ? ' in this scan.' : `; pick just the older photos to scan ${skipped !== 1 ? 'them' : 'it'}.`}
         </p>
       )}
       {!stats.concertsEnabled && detections.length > 0 && (
@@ -240,7 +303,9 @@ function ScanResults({ phase, selected, onToggle, onImport, onRescan }: {
             Add {selected.size} to my stubs
           </button>
         )}
-        <button onClick={onRescan} className="btn-secondary">{detections.length ? 'Scan more' : 'Try other photos'}</button>
+        <button onClick={onRescan} className="btn-secondary">
+          {fromLibrary ? 'Scan again' : detections.length ? 'Scan more' : 'Try other photos'}
+        </button>
       </div>
     </div>
   );

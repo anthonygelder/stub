@@ -274,6 +274,34 @@ const ALIASES = {
   'Empire Polo Club': ['Coachella'],
 };
 
+// IANA time zone by state/province (last part of the region). Photo times from
+// the iOS library are absolute instants; the venue's zone turns them into the
+// local date/time that schedules use. Every seeded region is single-zone for
+// the venues listed (e.g. Nashville and Memphis are both Central).
+const TIME_ZONES = {
+  Arizona: 'America/Phoenix',
+  Georgia: 'America/New_York', Maryland: 'America/New_York', 'New York': 'America/New_York',
+  'North Carolina': 'America/New_York', Ohio: 'America/New_York', Michigan: 'America/New_York',
+  Florida: 'America/New_York', Massachusetts: 'America/New_York', 'New Jersey': 'America/New_York',
+  Pennsylvania: 'America/New_York', 'D.C.': 'America/New_York',
+  Indiana: 'America/Indiana/Indianapolis',
+  Illinois: 'America/Chicago', Texas: 'America/Chicago', Wisconsin: 'America/Chicago',
+  Missouri: 'America/Chicago', Minnesota: 'America/Chicago', Louisiana: 'America/Chicago',
+  Tennessee: 'America/Chicago', Kansas: 'America/Chicago', Oklahoma: 'America/Chicago',
+  Colorado: 'America/Denver', Utah: 'America/Denver',
+  Nevada: 'America/Los_Angeles', California: 'America/Los_Angeles',
+  Washington: 'America/Los_Angeles', Oregon: 'America/Los_Angeles',
+  Ontario: 'America/Toronto', Quebec: 'America/Toronto', Alberta: 'America/Edmonton',
+  'British Columbia': 'America/Vancouver', Manitoba: 'America/Winnipeg',
+};
+
+function timeZoneFor(region) {
+  const state = region.split(',').pop().trim();
+  const zone = TIME_ZONES[state];
+  if (!zone) throw new Error(`No time zone for region "${region}"; add "${state}" to TIME_ZONES`);
+  return zone;
+}
+
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function geocode(query) {
@@ -303,6 +331,7 @@ for (const [name, region, teamSpecs, override, opts = {}] of SEED) {
     return { league, name: rest.join(':') };
   });
   const extra = {
+    tz: timeZoneFor(region),
     ...(ALIASES[name] ? { aliases: ALIASES[name] } : {}),
     ...(opts.radiusM ? { radiusM: opts.radiusM } : {}),
   };
