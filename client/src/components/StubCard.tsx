@@ -4,6 +4,7 @@ import { api } from '../api/client';
 import { ShareButton } from './ShareButton';
 import { ReportMenu } from './ReportMenu';
 import { assetUrl } from '../lib/platform';
+import { scoreOf, type Score } from '../lib/score';
 
 interface StubCardProps {
   stub: {
@@ -20,13 +21,15 @@ interface StubCardProps {
       venueName?: string;
       venueCity?: string;
       eventDate: string;
+      eventTime?: string | null;
+      metadata?: any;
     };
   };
   /** Owner's handle when the stub isn't the viewer's own (enables report/block). */
   ownerHandle?: string;
 }
 
-const TYPE_CONFIG: Record<string, {
+export const TYPE_CONFIG: Record<string, {
   emoji: string;
   label: string;
   gradient: string;
@@ -113,15 +116,50 @@ function ReactionBar({ stubId, accent }: { stubId: string; accent: string }) {
   );
 }
 
+/** "19:30" -> "7:30 PM". */
+function formatTime(t?: string | null): string | null {
+  const m = t?.match(/^(\d{1,2}):(\d{2})/);
+  if (!m) return null;
+  const h = Number(m[1]);
+  return `${h % 12 || 12}:${m[2]} ${h < 12 ? 'AM' : 'PM'}`;
+}
+
+function Scoreboard({ score, accent }: { score: Score; accent: string }) {
+  const rows = [
+    { team: score.awayTeam, pts: score.awayScore, won: score.awayScore > score.homeScore },
+    { team: score.homeTeam, pts: score.homeScore, won: score.homeScore > score.awayScore },
+  ];
+  return (
+    <div
+      className="mt-4 rounded-xl border px-4 py-3"
+      style={{ borderColor: 'rgba(255,255,255,0.06)', backgroundColor: 'rgba(0,0,0,0.25)' }}
+      aria-label={`Final score: ${score.awayTeam} ${score.awayScore}, ${score.homeTeam} ${score.homeScore}`}
+    >
+      <p className="text-[10px] font-semibold tracking-widest uppercase mb-1.5" style={{ color: accent }}>
+        Final{score.league ? ` · ${score.league}` : ''}
+      </p>
+      {rows.map((r) => (
+        <div key={r.team} className="flex items-center justify-between gap-3">
+          <span className={`truncate text-sm ${r.won ? 'font-bold text-white' : 'font-medium text-gray-500'}`}>{r.team}</span>
+          <span className={`text-2xl font-black tabular-nums leading-tight ${r.won ? 'text-white' : 'text-gray-500'}`}>{r.pts}</span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export function StubCard({ stub, ownerHandle }: StubCardProps) {
   const event = stub.event;
   const typeConfig = TYPE_CONFIG[event.type] || TYPE_CONFIG.custom;
+  // Event dates are stored as midnight UTC on the local day of the event, so read
+  // them in UTC; local time would show the day before anywhere west of London.
   const date = new Date(event.eventDate);
-  const day = date.getDate();
-  const month = date.toLocaleDateString('en-US', { month: 'short' });
-  const year = date.getFullYear();
-  const weekday = date.toLocaleDateString('en-US', { weekday: 'short' });
-  const time = event.eventDate ? date.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) : null;
+  const day = date.getUTCDate();
+  const month = date.toLocaleDateString('en-US', { month: 'short', timeZone: 'UTC' });
+  const year = date.getUTCFullYear();
+  const weekday = date.toLocaleDateString('en-US', { weekday: 'short', timeZone: 'UTC' });
+  const time = formatTime(event.eventTime);
+  const score = event.type === 'sports' ? scoreOf(event.metadata) : null;
 
   // Generate a faux barcode pattern
   const barcodeLines = Array.from({ length: 40 }, () => Math.random() > 0.4 ? Math.floor(Math.random() * 3) + 1 : 0);
@@ -187,6 +225,8 @@ export function StubCard({ stub, ownerHandle }: StubCardProps) {
               {event.venueCity && <span className="text-gray-600"> · {event.venueCity}</span>}
             </p>
           )}
+
+          {score && <Scoreboard score={score} accent={typeConfig.accent} />}
 
           {/* Date block — large, stylistic */}
           <div className="flex items-end gap-3 mt-5">

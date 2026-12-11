@@ -5,6 +5,7 @@ import { asyncHandler } from '../middleware/asyncHandler';
 import * as stubService from '../services/stub.service';
 import { fanoutOnStubCreate } from '../services/feed.service';
 import { anyObjectionable } from '../lib/contentFilter';
+import { fillMissingScores } from '../services/score.service';
 
 const router = Router();
 
@@ -37,6 +38,7 @@ router.post('/', authenticate, asyncHandler(async (req: AuthRequest, res) => {
 
 router.get('/', authenticate, asyncHandler(async (req: AuthRequest, res) => {
   const stubs = await stubService.getUserStubs(req.userId!);
+  await fillMissingScores(stubs);
   res.json(stubs.map(s => ({
     id: s.id,
     personalData: s.personalData,

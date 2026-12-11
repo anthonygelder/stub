@@ -103,6 +103,8 @@ export async function getPublicStubsByHandle(handle: string, limit = 50) {
     where: {
       userId: user.id,
       visibility: 'public',
+      // Imports wait as drafts until the owner reviews them.
+      isDraft: false,
     },
     include: { event: true },
     orderBy: { createdAt: 'desc' },
