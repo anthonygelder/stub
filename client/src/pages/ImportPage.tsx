@@ -2,6 +2,7 @@ import { useState, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { api } from '../api/client';
 import { PhotoScanCard } from '../components/PhotoScanCard';
+import { TicketScanCard } from '../components/TicketScanCard';
 
 export function ImportPage() {
   const [error, setError] = useState('');
@@ -33,8 +34,9 @@ export function ImportPage() {
     <div className="min-h-screen max-w-lg mx-auto p-4">
       <h1 className="text-2xl font-bold mb-6">Import Stubs</h1>
 
+      <TicketScanCard />
       <PhotoScanCard />
-      
+
       <div className="card mb-6">
         <h2 className="font-semibold mb-3">Upload Import File</h2>
         <p className="text-gray-400 text-sm mb-4">

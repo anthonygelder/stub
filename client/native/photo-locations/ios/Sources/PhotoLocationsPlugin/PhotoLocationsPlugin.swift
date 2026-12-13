@@ -1,6 +1,7 @@
 import Foundation
 import Capacitor
 import Photos
+import PhotosUI
 import CoreLocation
 
 /// Reads where and when photos in the library were taken, for Stub's photo scan.
@@ -48,12 +49,7 @@ public class PhotoLocationsPlugin: CAPPlugin, CAPBridgedPlugin {
                 call.reject("No view controller to present from")
                 return
             }
-            if #available(iOS 15, *) {
-                PHPhotoLibrary.shared().presentLimitedLibraryPicker(from: controller) { _ in
-                    call.resolve()
-                }
-            } else {
-                PHPhotoLibrary.shared().presentLimitedLibraryPicker(from: controller)
+            PHPhotoLibrary.shared().presentLimitedLibraryPicker(from: controller) { _ in
                 call.resolve()
             }
         }

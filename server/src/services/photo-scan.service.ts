@@ -115,6 +115,25 @@ export function venueFit(listed: string, venue: Venue): number {
 
 const isVenue = (listed: string, venue: Venue) => venueFit(listed, venue) > 0;
 
+/**
+ * The known venue a printed name refers to (e.g. from a ticket), or null.
+ * Exact names win over shared words; the city breaks ties ("Fenway").
+ */
+export function venueByName(name: string, city?: string | null): Venue | null {
+  let best: Venue | null = null;
+  let bestScore = 0;
+  for (const v of VENUES) {
+    const fit = venueFit(name, v);
+    if (!fit) continue;
+    const sameCity = city && venuesMatch(city.split(',')[0], v.city.split(',')[0]) ? 1 : 0;
+    // A shared word alone is weak ("Garden"), so require the city to agree too.
+    if (fit === 1 && city && !sameCity) continue;
+    const score = fit * 2 + sameCity;
+    if (score > bestScore) { best = v; bestScore = score; }
+  }
+  return best;
+}
+
 function normWords(name: string): string[] {
   return name
     .normalize('NFD').replace(/[̀-ͯ]/g, '')
@@ -216,6 +235,40 @@ function toSportsMatch(e: any, league: string, venue: Venue): EventMatch {
       poster: e.strThumb || e.strPoster || undefined,
     },
   };
+}
+
+/** Every known venue (read-only). */
+export function allVenues(): readonly Venue[] {
+  return VENUES;
+}
+
+/**
+ * One game by TheSportsDB id, with its final score if played. Null if unknown.
+ * Finished games are cached for a week; anything without a score for an hour.
+ */
+export async function lookupGame(idEvent: string): Promise<EventMatch['details'] & { title: string; date: string } | null> {
+  const key = `tsdb:event:${idEvent}`;
+  try {
+    const hit = await redis.get(key);
+    if (hit) return JSON.parse(hit);
+  } catch { /* Redis optional */ }
+  const url = `${config.sportsDb.baseUrl}/${config.sportsDb.apiKey}/lookupevent.php?id=${encodeURIComponent(idEvent)}`;
+  const res = await fetch(url, { signal: AbortSignal.timeout(8_000) });
+  if (!res.ok) throw new Error(`TheSportsDB HTTP ${res.status}`);
+  const body: any = await res.json();
+  const e = body?.events?.[0];
+  const game = e ? {
+    title: e.strEvent,
+    date: e.dateEventLocal || e.dateEvent,
+    league: e.strLeague,
+    homeTeam: e.strHomeTeam,
+    awayTeam: e.strAwayTeam,
+    homeScore: num(e.intHomeScore),
+    awayScore: num(e.intAwayScore),
+  } : null;
+  const final = game && game.homeScore !== null && game.awayScore !== null;
+  try { await redis.setex(key, final ? 7 * 86400 : 3600, JSON.stringify(game)); } catch { /* Redis optional */ }
+  return game;
 }
 
 /** The game this venue hosted on the given date, if any. */

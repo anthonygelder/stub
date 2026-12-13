@@ -58,3 +58,14 @@ export const photoScanLimiter = rateLimit({
   store: makeStore(),
   message: { error: 'Too many photo scans. Please try again in an hour.' },
 });
+
+// Ticket scans call Claude, so cap them per signed-in user.
+export const ticketScanLimiter = rateLimit({
+  windowMs: 60 * 60 * 1000, // 1 hour
+  limit: () => config.ticketScan.hourlyLimit,
+  keyGenerator: (req) => (req as any).userId ?? ipKeyGenerator(req.ip ?? ''),
+  standardHeaders: true,
+  legacyHeaders: false,
+  store: makeStore(),
+  message: { error: 'Too many ticket scans. Please try again in an hour.' },
+});
