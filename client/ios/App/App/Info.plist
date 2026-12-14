@@ -41,9 +41,9 @@
 		<true/>
 	</dict>
 	<key>NSCameraUsageDescription</key>
-	<string>Stub uses the camera to photograph your tickets.</string>
+	<string>Stub uses the camera to photograph a ticket so it can read the event details. The photo isn't kept.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>Stub checks where and when your photos were taken to find games and concerts you went to, and lets you add photos of your tickets and events. Your photos stay on your phone.</string>
+	<string>Stub checks where and when your photos were taken to find games and concerts you went to. Only the place and time are sent, never the photos. If you pick a ticket photo to scan, that photo is sent to read the event details and isn't kept.</string>
 	<key>PHPhotoLibraryPreventAutomaticLimitedAccessAlert</key>
 	<true/>
 	<key>UILaunchStoryboardName</key>

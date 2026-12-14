@@ -44,10 +44,11 @@ router.post('/photo/:stubId', authenticate, uploadLimiter, asyncHandler(async (r
   res.status(201).json({ photoUrl });
 }));
 
+// Public: says whether a stub has proof, never where the proof photo is.
 router.get('/verify/:stubId', asyncHandler(async (req, res) => {
   const stub = await prisma.stub.findUnique({
     where: { id: req.params.stubId },
-    select: { verificationStatus: true, proofUrl: true },
+    select: { verificationStatus: true },
   });
   if (!stub) return res.status(404).json({ error: 'Stub not found' });
   res.json(stub);

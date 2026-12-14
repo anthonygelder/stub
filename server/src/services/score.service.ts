@@ -8,7 +8,7 @@
 
 import type { Event } from '@prisma/client';
 import { prisma } from '../lib/prisma';
-import { redis } from '../lib/redis';
+import { cacheGet, cacheSet } from '../lib/redis';
 import { logger } from '../lib/logger';
 import { findGame, lookupGame, teamsMatch, venueByName } from './photo-scan.service';
 
@@ -73,9 +73,7 @@ async function findScore(event: Event): Promise<Score | null> {
 async function fill(events: Event[]): Promise<void> {
   await Promise.all(events.map(async (event) => {
     const missKey = `score:miss:${event.id}`;
-    try {
-      if (await redis.get(missKey)) return;
-    } catch { /* Redis optional */ }
+    if (await cacheGet(missKey)) return;
     let score: Score | null = null;
     try {
       score = await findScore(event);
@@ -83,7 +81,7 @@ async function fill(events: Event[]): Promise<void> {
       logger.warn('Score lookup failed', { eventId: event.id, error: err.message });
     }
     if (!score) {
-      try { await redis.setex(missKey, MISS_TTL, '1'); } catch { /* Redis optional */ }
+      await cacheSet(missKey, MISS_TTL, '1');
       return;
     }
     const metadata = { ...((event.metadata as any) || {}), ...score };

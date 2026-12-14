@@ -56,4 +56,18 @@ describe('Upload validation', () => {
     expect(res.status).toBe(201);
     expect(res.body.photoUrl).toMatch(/^\/media\/uploads\//);
   });
+
+  it('says publicly whether a stub has proof, but never where the proof photo is', async () => {
+    const { token, stubId } = await setup();
+    const png = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 0]).toString('base64');
+    const up = await request(app)
+      .post(`/api/upload/proof/${stubId}`)
+      .set('Authorization', `Bearer ${token}`)
+      .send({ image: png });
+    expect(up.status).toBe(201);
+
+    const res = await request(app).get(`/api/upload/verify/${stubId}`);
+    expect(res.status).toBe(200);
+    expect(res.body).toEqual({ verificationStatus: 'proof_uploaded' });
+  });
 });

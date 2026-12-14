@@ -56,7 +56,8 @@ describe('TicketScanCard', () => {
       type: 'sports', title: 'Chicago Bears vs Carolina Panthers', eventDate: '2024-10-06T00:00:00.000Z',
       externalSource: 'thesportsdb', externalId: '222', personalData: { seat: 'Section 122, Row 8, Seat 14' },
     });
-    expect(api.post).toHaveBeenCalledWith('/upload/proof/stub-1', { image: 'data:image/jpeg;base64,AAAA' });
+    // The ticket photo is only read, never uploaded or kept.
+    expect((api.post as any).mock.calls.some((c: any[]) => String(c[0]).startsWith('/upload/'))).toBe(false);
   });
 
   it('lets the user fill in a missing date and drops the event link after edits', async () => {

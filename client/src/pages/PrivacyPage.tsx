@@ -18,6 +18,8 @@ export function PrivacyPage() {
         <li><strong>Sign in with Google or Apple:</strong> an account ID and your email address (with Apple, possibly a private relay address).</li>
         <li><strong>Your stubs:</strong> events you log (title, venue, city, date), details you add such as your seat, photos you upload, and the stub images we generate.</li>
         <li><strong>Imports:</strong> Wallet passes and ticket emails you choose to import. We read them to create draft stubs.</li>
+        <li><strong>Ticket photos:</strong> when you scan a ticket, we send that photo to Anthropic's Claude to read the event, date, venue and seat. We don't keep the photo.</li>
+        <li><strong>Photo places and times:</strong> when you scan your photo library, only each photo's location and time are sent, never the photos, to find events you went to. We don't keep them.</li>
         <li><strong>Social activity:</strong> who you follow, your reactions, collections, and confirmations that you attended an event.</li>
         <li><strong>Reports and blocks:</strong> content you report and accounts you block, so we can act on reports and hide blocked accounts.</li>
         <li><strong>Technical data:</strong> server logs such as IP address and request times, kept for security and debugging.</li>
@@ -36,7 +38,7 @@ export function PrivacyPage() {
       </ul>
 
       <h2>Service providers</h2>
-      <p>We use providers to host and run Stub, including hosting and database, file storage, and Google and Apple for sign-in. They process data only to provide their service to us.</p>
+      <p>We use providers to host and run Stub, including hosting and database, file storage, Google and Apple for sign-in, Anthropic to read ticket photos, and TheSportsDB and setlist.fm for game and concert details. They process data only to provide their service to us.</p>
 
       <h2>Deleting your data</h2>
       <p>You can delete your account at any time in Settings, under Delete account. That permanently removes your profile, stubs, photos, collections, follows and reactions, except records we must keep by law.</p>
