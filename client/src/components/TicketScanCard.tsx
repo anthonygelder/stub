@@ -84,7 +84,7 @@ export function TicketScanCard() {
     setPhase({ kind: 'saving', image });
     setError('');
     try {
-      const { data } = await api.post('/import/batch', {
+      await api.post('/import/batch', {
         source: 'ticket',
         items: [{
           type: draft.type,
@@ -100,9 +100,7 @@ export function TicketScanCard() {
           personalData: draft.seat?.trim() ? { seat: draft.seat.trim() } : {},
         }],
       });
-      // Keep the ticket photo as the stub's proof. Best effort: the draft is already saved.
-      const stubId = data?.stubs?.[0]?.id;
-      if (stubId) await api.post(`/upload/proof/${stubId}`, { image }).catch(() => {});
+      // The photo was only for reading the ticket; it isn't uploaded or kept.
       navigate('/import/review');
     } catch {
       setError('Could not add it. Please try again.');

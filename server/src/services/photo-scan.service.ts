@@ -9,7 +9,7 @@
 
 import venuesData from '../data/venues.json';
 import { config } from '../config';
-import { redis } from '../lib/redis';
+import { cacheGet, cacheSet } from '../lib/redis';
 import { logger } from '../lib/logger';
 
 export interface Venue {
@@ -185,14 +185,12 @@ function candidateDates(p: PhotoPoint): string[] {
 }
 
 async function cached<T>(key: string, date: string, load: () => Promise<T>): Promise<T> {
-  try {
-    const hit = await redis.get(key);
-    if (hit) return JSON.parse(hit);
-  } catch { /* Redis optional */ }
+  const hit = await cacheGet(key);
+  if (hit) return JSON.parse(hit);
   const value = await load();
   // Past days don't change; today's scores/setlists might.
   const isPast = date < new Date().toISOString().slice(0, 10);
-  try { await redis.setex(key, isPast ? 7 * 86400 : 900, JSON.stringify(value)); } catch { /* Redis optional */ }
+  await cacheSet(key, isPast ? 7 * 86400 : 900, JSON.stringify(value));
   return value;
 }
 
@@ -248,10 +246,8 @@ export function allVenues(): readonly Venue[] {
  */
 export async function lookupGame(idEvent: string): Promise<EventMatch['details'] & { title: string; date: string } | null> {
   const key = `tsdb:event:${idEvent}`;
-  try {
-    const hit = await redis.get(key);
-    if (hit) return JSON.parse(hit);
-  } catch { /* Redis optional */ }
+  const hit = await cacheGet(key);
+  if (hit) return JSON.parse(hit);
   const url = `${config.sportsDb.baseUrl}/${config.sportsDb.apiKey}/lookupevent.php?id=${encodeURIComponent(idEvent)}`;
   const res = await fetch(url, { signal: AbortSignal.timeout(8_000) });
   if (!res.ok) throw new Error(`TheSportsDB HTTP ${res.status}`);
@@ -267,7 +263,7 @@ export async function lookupGame(idEvent: string): Promise<EventMatch['details']
     awayScore: num(e.intAwayScore),
   } : null;
   const final = game && game.homeScore !== null && game.awayScore !== null;
-  try { await redis.setex(key, final ? 7 * 86400 : 3600, JSON.stringify(game)); } catch { /* Redis optional */ }
+  await cacheSet(key, final ? 7 * 86400 : 3600, JSON.stringify(game));
   return game;
 }
 

@@ -35,6 +35,24 @@ export function redisReady(): boolean {
   return redis.status === 'ready';
 }
 
+// Optional caching. When Redis isn't connected, skip it at once: a command
+// would otherwise wait through ioredis's retries (seconds) before failing.
+export async function cacheGet(key: string): Promise<string | null> {
+  if (!redisReady()) return null;
+  try {
+    return await redis.get(key);
+  } catch {
+    return null;
+  }
+}
+
+export async function cacheSet(key: string, ttlSeconds: number, value: string): Promise<void> {
+  if (!redisReady()) return;
+  try {
+    await redis.setex(key, ttlSeconds, value);
+  } catch { /* cache is optional */ }
+}
+
 export async function connectRedis() {
   await redis.connect();
   await redis.ping();
