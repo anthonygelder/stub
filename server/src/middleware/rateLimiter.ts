@@ -69,3 +69,14 @@ export const ticketScanLimiter = rateLimit({
   store: makeStore(),
   message: { error: 'Too many ticket scans. Please try again in an hour.' },
 });
+
+// "Find my game" calls TheSportsDB; generous, but per signed-in user.
+export const gameLookupLimiter = rateLimit({
+  windowMs: 60 * 60 * 1000, // 1 hour
+  limit: 120,
+  keyGenerator: (req) => (req as any).userId ?? ipKeyGenerator(req.ip ?? ''),
+  standardHeaders: true,
+  legacyHeaders: false,
+  store: makeStore(),
+  message: { error: 'Too many game lookups. Please try again later.' },
+});

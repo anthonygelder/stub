@@ -156,3 +156,40 @@ describe('ProfilePage scores and stats', () => {
     expect(api.get).toHaveBeenCalledWith('/users/statsfan/stats');
   });
 });
+
+describe('ProfilePage filters', () => {
+  const stub = (id: string, type: string, title: string, date: string) =>
+    ({ id, personalData: {}, createdAt: date, event: { id: `e${id}`, type, title, eventDate: `${date}T00:00:00.000Z` } });
+  const stubs = [
+    stub('1', 'sports', 'Bears Game 2024', '2024-10-06'),
+    stub('2', 'concert', 'Show 2024', '2024-01-01'),
+    stub('3', 'sports', 'Cubs Game 2023', '2023-12-31'),
+  ];
+
+  beforeEach(() => {
+    vi.clearAllMocks();
+    localStorage.clear();
+    (api.get as any).mockImplementation(async (url: string) => (url.endsWith('/stubs') ? { data: stubs } : { data: {} }));
+  });
+
+  it('filters by year (in UTC, so Dec 31 stays in its year) and by type', async () => {
+    renderWithProviders(<ProfilePage />);
+    const year = await screen.findByLabelText('Year');
+    expect([...(year as HTMLSelectElement).options].map((o) => o.textContent)).toEqual(['All years', '2024 (2)', '2023 (1)']);
+
+    fireEvent.change(year, { target: { value: '2023' } });
+    expect(screen.getByText('Cubs Game 2023')).toBeDefined();
+    expect(screen.queryByText('Bears Game 2024')).toBeNull();
+
+    fireEvent.change(year, { target: { value: '2024' } });
+    fireEvent.change(screen.getByLabelText('Type'), { target: { value: 'concert' } });
+    expect(screen.getByText('Show 2024')).toBeDefined();
+    expect(screen.queryByText('Bears Game 2024')).toBeNull();
+
+    fireEvent.change(year, { target: { value: '2023' } });
+    expect(screen.getByText(/No stubs match/)).toBeDefined();
+    fireEvent.click(screen.getByRole('button', { name: 'Show all' }));
+    expect(screen.getByText('Bears Game 2024')).toBeDefined();
+    expect(screen.getByText('Cubs Game 2023')).toBeDefined();
+  });
+});

@@ -16,6 +16,7 @@ import yearInReviewRoutes from './routes/year-in-review.routes';
 import collectionRoutes from './routes/collection.routes';
 import milestoneRoutes from './routes/milestone.routes';
 import userRoutes from './routes/user.routes';
+import sportsRoutes from './routes/sports.routes';
 import uploadRoutes from './routes/upload.routes';
 import mediaRoutes from './routes/media.routes';
 import inboundRoutes from './routes/inbound.routes';
@@ -58,6 +59,7 @@ export function createApp() {
   app.use('/api/collections', collectionRoutes);
   app.use('/api/milestones', milestoneRoutes);
   app.use('/api/users', userRoutes);
+  app.use('/api/sports', sportsRoutes);
   app.use('/api/upload', uploadRoutes);
   app.use('/media', mediaRoutes);
   app.use('/api/inbound', inboundRoutes);

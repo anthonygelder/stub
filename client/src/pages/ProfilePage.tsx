@@ -1,11 +1,13 @@
 import { useState } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useParams, Link, useSearchParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { motion } from 'framer-motion';
 import { api } from '../api/client';
 import { StubCard } from '../components/StubCard';
 import { StubGrid } from '../components/StubGrid';
 import { StatsPanel } from '../components/StatsPanel';
+import { MapPanel } from '../components/VenueMap';
+import { StubFilters, filterStubs, type StubFilter } from '../components/StubFilters';
 import { FollowButton } from '../components/FollowButton';
 import { ReportMenu } from '../components/ReportMenu';
 import { useAuth } from '../store/auth';
@@ -66,8 +68,10 @@ function useCollectionView(): [View, (v: View) => void] {
   return [view, choose];
 }
 
-function Tabs({ tab, onChange }: { tab: 'stubs' | 'stats'; onChange: (t: 'stubs' | 'stats') => void }) {
-  const option = (t: 'stubs' | 'stats', label: string) => (
+type Tab = 'stubs' | 'map' | 'stats';
+
+function Tabs({ tab, onChange }: { tab: Tab; onChange: (t: Tab) => void }) {
+  const option = (t: Tab, label: string) => (
     <button
       type="button"
       role="tab"
@@ -83,6 +87,7 @@ function Tabs({ tab, onChange }: { tab: 'stubs' | 'stats'; onChange: (t: 'stubs'
   return (
     <div className="flex gap-6 border-b border-stub-border mb-4" role="tablist">
       {option('stubs', 'Stubs')}
+      {option('map', 'Map')}
       {option('stats', 'Stats')}
     </div>
   );
@@ -102,11 +107,9 @@ function ViewToggle({ view, onChange }: { view: View; onChange: (v: View) => voi
     </button>
   );
   return (
-    <div className="flex justify-end mb-4">
-      <div className="inline-flex gap-1 p-1 rounded-xl bg-stub-card border border-stub-border" role="group" aria-label="Collection view">
-        {option('list', 'List', '☰')}
-        {option('grid', 'Grid', '▦')}
-      </div>
+    <div className="inline-flex gap-1 p-1 rounded-xl bg-stub-card border border-stub-border" role="group" aria-label="Collection view">
+      {option('list', 'List', '☰')}
+      {option('grid', 'Grid', '▦')}
     </div>
   );
 }
@@ -132,7 +135,11 @@ export function ProfilePage() {
   const { handle } = useParams<{ handle: string }>();
   const { user } = useAuth();
   const [view, setView] = useCollectionView();
-  const [tab, setTab] = useState<'stubs' | 'stats'>('stubs');
+  // The tab lives in the URL (?tab=map), so a map or stats page can be linked to.
+  const [params, setParams] = useSearchParams();
+  const tab: Tab = params.get('tab') === 'map' || params.get('tab') === 'stats' ? params.get('tab') as Tab : 'stubs';
+  const setTab = (t: Tab) => setParams(t === 'stubs' ? {} : { tab: t }, { replace: true });
+  const [filter, setFilter] = useState<StubFilter>({ year: null, type: null });
 
   const { data: stubs, isLoading, error } = useQuery({
     queryKey: ['stubs', handle],
@@ -177,7 +184,7 @@ export function ProfilePage() {
           </p>
         </div>
 
-        <ViewToggle view={view} onChange={setView} />
+        <div className="flex justify-end mb-4"><ViewToggle view={view} onChange={setView} /></div>
         {view === 'grid' ? <StubGrid stubs={DEMO_STUBS} /> : <StubList stubs={DEMO_STUBS} />}
       </div>
     );
@@ -227,12 +234,30 @@ export function ProfilePage() {
           {handle && <Tabs tab={tab} onChange={setTab} />}
           {tab === 'stats' && handle ? (
             <StatsPanel handle={handle} />
+          ) : tab === 'map' && handle ? (
+            <MapPanel handle={handle} />
           ) : (
             <>
-              <ViewToggle view={view} onChange={setView} />
-              {view === 'grid'
-                ? <StubGrid stubs={stubs} ownerHandle={handle} />
-                : <StubList stubs={stubs} ownerHandle={handle} />}
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <StubFilters stubs={stubs} filter={filter} onChange={setFilter} />
+                <div className="ml-auto"><ViewToggle view={view} onChange={setView} /></div>
+              </div>
+              {(() => {
+                const shown = filterStubs<any>(stubs, filter);
+                if (!shown.length) {
+                  return (
+                    <div className="text-center py-12 text-gray-500 text-sm">
+                      No stubs match.{' '}
+                      <button type="button" className="underline text-gray-300" onClick={() => setFilter({ year: null, type: null })}>
+                        Show all
+                      </button>
+                    </div>
+                  );
+                }
+                return view === 'grid'
+                  ? <StubGrid stubs={shown} ownerHandle={handle} />
+                  : <StubList stubs={shown} ownerHandle={handle} />;
+              })()}
             </>
           )}
         </>

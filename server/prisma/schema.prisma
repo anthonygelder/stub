@@ -21,6 +21,8 @@ model User {
   googleId  String?  @unique
   appleId   String?  @unique
   refreshToken String?
+  /// [{ league, name }] from the known-teams list, in the user's order.
+  favoriteTeams Json @default("[]") @map("favorite_teams")
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
 
