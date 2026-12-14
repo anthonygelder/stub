@@ -200,7 +200,7 @@ async function cached<T>(key: string, date: string, load: () => Promise<T>): Pro
 
 const num = (v: any): number | null => (v === null || v === undefined || v === '' ? null : Number(v));
 
-async function fetchLeagueDay(leagueId: string, date: string): Promise<any[]> {
+export async function fetchLeagueDay(leagueId: string, date: string): Promise<any[]> {
   return cached(`tsdb:day:${leagueId}:${date}`, date, async () => {
     const url = `${config.sportsDb.baseUrl}/${config.sportsDb.apiKey}/eventsday.php?d=${date}&l=${leagueId}`;
     const res = await fetch(url, { signal: AbortSignal.timeout(10_000) });
@@ -210,7 +210,7 @@ async function fetchLeagueDay(leagueId: string, date: string): Promise<any[]> {
   });
 }
 
-function toSportsMatch(e: any, league: string, venue: Venue): EventMatch {
+export function toSportsMatch(e: any, league: string, venue: Venue): EventMatch {
   const homeScore = num(e.intHomeScore);
   const awayScore = num(e.intAwayScore);
   return {

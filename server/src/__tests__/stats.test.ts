@@ -78,6 +78,10 @@ describe('computeStats', () => {
     expect(s.totals).toMatchObject({ events: 6, venues: 3, cities: 3, years: 3 });
     expect(s.venues[0]).toMatchObject({ name: 'Red Rocks Amphitheatre', visits: 2, firstVisit: '2022-06-01', lastVisit: '2024-07-04' });
     expect(s.venues[1]).toMatchObject({ name: 'The Tiny Room', visits: 2 });
+    // Known venues carry a map position; others don't.
+    expect(s.venues[0].lat).toBeCloseTo(39.66, 1);
+    expect(s.venues[0].lng).toBeCloseTo(-105.2, 1);
+    expect(s.venues[1].lat).toBeUndefined();
     expect(s.venues.find((v) => v.name === 'United')).toBeUndefined();
     expect(s.firstEvent).toMatchObject({ title: 'Band A', date: '2022-06-01' });
     expect(s.latestEvent).toMatchObject({ title: 'Band B' });

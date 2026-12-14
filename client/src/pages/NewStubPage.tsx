@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { api } from '../api/client';
 import { useAuth } from '../store/auth';
+import { GameFinder, type FoundGame } from '../components/GameFinder';
 
 const EVENT_TYPES = [
   { value: 'concert', label: '🎵 Concert' },
@@ -33,17 +34,42 @@ export function NewStubPage() {
   const [companions, setCompanions] = useState('');
   const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
+  // The real game picked in "Find your game"; links the stub to TheSportsDB.
+  const [game, setGame] = useState<FoundGame | null>(null);
   const navigate = useNavigate();
   const { user } = useAuth();
 
   useEffect(() => {
     const match = TEMPLATES.find(t => t.type === type);
     if (match) setTemplateId(match.id);
+    if (type !== 'sports') setGame(null);
   }, [type]);
+
+  // Fill the form from the game found; leave the user's text alone otherwise.
+  const onGameFound = (found: FoundGame | null) => {
+    setGame(found);
+    if (!found) return;
+    const { homeTeam, awayTeam } = found.details;
+    setTitle(homeTeam && awayTeam ? `${awayTeam} at ${homeTeam}` : found.title);
+    if (found.venue.name) setVenueName(found.venue.name);
+    if (found.venue.city) setVenueCity(found.venue.city.split(',')[0]);
+  };
+
+  const linked = type === 'sports' && game ? {
+    subtitle: game.subtitle || undefined,
+    eventTime: game.time,
+    externalSource: game.externalSource,
+    externalId: game.externalId,
+    metadata: { ...game.details, detectedFrom: 'team-search' },
+  } : {};
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
+    if (!eventDate) {
+      setError(type === 'sports' ? 'Pick your game, or switch to “I know the date” and enter it.' : 'Enter the date.');
+      return;
+    }
     setIsLoading(true);
     try {
       await api.post('/stubs', {
@@ -54,6 +80,7 @@ export function NewStubPage() {
         venueCountry: venueCountry || undefined,
         eventDate: new Date(eventDate).toISOString(),
         designTemplateId: templateId,
+        ...linked,
         personalData: {
           seat: seat || undefined,
           companions: companions || undefined,
@@ -105,6 +132,10 @@ export function NewStubPage() {
           </div>
         </div>
 
+        {type === 'sports' && (
+          <GameFinder date={eventDate} onDateChange={setEventDate} onFound={onGameFound} />
+        )}
+
         <div>
           <label htmlFor="title" className="block text-sm text-gray-400 mb-1">Title *</label>
           <input id="title" type="text" className="input-field" value={title}
@@ -127,11 +158,13 @@ export function NewStubPage() {
           </div>
         </div>
 
-        <div>
-          <label htmlFor="date" className="block text-sm text-gray-400 mb-1">Date *</label>
-          <input id="date" type="date" className="input-field" value={eventDate}
-            onChange={(e) => setEventDate(e.target.value)} required aria-label="Date" />
-        </div>
+        {type !== 'sports' && (
+          <div>
+            <label htmlFor="date" className="block text-sm text-gray-400 mb-1">Date *</label>
+            <input id="date" type="date" className="input-field" value={eventDate}
+              onChange={(e) => setEventDate(e.target.value)} required aria-label="Date" />
+          </div>
+        )}
 
         <div className="border-t border-stub-border pt-4 mt-4">
           <h2 className="text-sm font-semibold text-gray-400 mb-3">Personal Details (optional)</h2>

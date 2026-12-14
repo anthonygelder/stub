@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { isNativeApp, SUPPORT_EMAIL } from '../lib/platform';
 import { api } from '../api/client';
 import { useAuth } from '../store/auth';
+import { FavoriteTeamsCard } from '../components/FavoriteTeamsCard';
 
 export function SettingsPage() {
   const { user, logout } = useAuth();
@@ -61,6 +62,8 @@ export function SettingsPage() {
           <p><span className="text-gray-400">Plan:</span> <span className="text-stub-accent font-semibold">Stub {user?.planTier === 'plus' ? '+' : 'Free'}</span></p>
         </div>
       </div>
+
+      <FavoriteTeamsCard />
 
       {!isNativeApp && user?.planTier !== 'plus' && (
         <div className="card mb-4">

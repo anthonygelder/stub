@@ -12,6 +12,7 @@ export interface ProfileStats {
   byYear: { year: number; count: number }[];
   topArtists: { name: string; count: number }[];
   topTeams: { name: string; count: number; record: Record3 }[];
+  favoriteTeams?: { league: string; name: string; count: number; record: Record3 }[];
   homeTeamRecord: Record3 | null;
   pointsSeen: number;
   gamesWithScores: number;
@@ -81,8 +82,21 @@ export function StatsPanel({ handle }: { handle: string }) {
         </Section>
       )}
 
-      {(stats.topTeams.length > 0 || stats.gamesWithScores > 0) && (
+      {(stats.topTeams.length > 0 || stats.gamesWithScores > 0 || !!stats.favoriteTeams?.length) && (
         <Section title="Games">
+          {!!stats.favoriteTeams?.length && (
+            <div className="mb-4">
+              <RankList
+                ranked={false}
+                heading="Favorite teams"
+                rows={stats.favoriteTeams.map((t) => ({
+                  name: t.name,
+                  value: t.count ? plural(t.count, 'game') : 'Not seen yet',
+                  detail: t.record.wins + t.record.losses + t.record.ties > 0 ? `${record(t.record)} when you’re there` : undefined,
+                }))}
+              />
+            </div>
+          )}
           <div className="grid grid-cols-2 gap-3 mb-4">
             {stats.homeTeamRecord && (
               <Fact value={record(stats.homeTeamRecord)} label="Home teams’ record when you’re there" />
@@ -223,22 +237,25 @@ function VenueList({ venues }: { venues: ProfileStats['venues'] }) {
   );
 }
 
-function RankList({ heading, rows }: { heading: string; rows: { name: string; value: string; detail?: string }[] }) {
+function RankList({ heading, rows, ranked = true }: {
+  heading: string; rows: { name: string; value: string; detail?: string }[]; ranked?: boolean;
+}) {
+  const List = ranked ? 'ol' : 'ul';
   return (
     <div>
       <h3 className="text-xs text-gray-500 uppercase tracking-wider mb-2">{heading}</h3>
-      <ol className="space-y-2">
+      <List className="space-y-2">
         {rows.map((r, i) => (
           <li key={r.name} className="flex items-baseline justify-between gap-3 text-sm">
             <span className="min-w-0 truncate">
-              <span className="text-gray-500 tabular-nums mr-2">{i + 1}</span>
+              {ranked && <span className="text-gray-500 tabular-nums mr-2">{i + 1}</span>}
               <span className="text-gray-100">{r.name}</span>
-              {r.detail && <span className="block text-xs text-gray-500 ml-5">{r.detail}</span>}
+              {r.detail && <span className={`block text-xs text-gray-500 ${ranked ? 'ml-5' : ''}`}>{r.detail}</span>}
             </span>
             <span className="shrink-0 text-gray-300 tabular-nums">{r.value}</span>
           </li>
         ))}
-      </ol>
+      </List>
     </div>
   );
 }
